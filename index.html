@@ -90,11 +90,21 @@
       text-align: center;
     }
 
-    .hero-logo {
-      width: min(440px, 86vw);
-      height: auto;
+    .hero-video-wrap {
+      width: min(680px, 100%);
+      aspect-ratio: 16 / 9;
+      margin: 0 auto 26px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #eef1f4;
+    }
+
+    .hero-video {
+      width: 100%;
+      height: 100%;
       display: block;
-      margin: 0 auto 24px;
+      object-fit: cover;
     }
 
     .hero-kicker {
@@ -814,7 +824,11 @@
   <header class="hero">
     <div class="container">
       <div class="hero-top">
-        <img src="assets/hanul-logo.png" alt="한울봉사단 since 2018 로고" class="hero-logo" />
+        <div class="hero-video-wrap">
+          <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hanul-video-poster.png" aria-label="한울봉사단 since 2018 모션 로고">
+            <source src="assets/hanul-motion.mp4" type="video/mp4" />
+          </video>
+        </div>
         <div class="hero-kicker">HANUL VOLUNTEER · SINCE 2018 · 회원 34명</div>
         <h1 class="hero-title">2026 결산 · 2027 운영 및 활동 방향</h1>
         <p class="hero-desc">역대 임원진과 2026년 주요 봉사활동, 수입·지출 결산, 찬조 내역 및 2027년 회의 안건을 한눈에 정리했습니다.</p>
