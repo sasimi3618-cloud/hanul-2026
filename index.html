@@ -549,7 +549,7 @@
       stroke: var(--pink);
       stroke-width: 18;
       stroke-dasharray: 0 428;
-      transition: stroke-dasharray 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: stroke-dasharray 1.45s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .donut-seg-remain {
@@ -558,7 +558,7 @@
       stroke-width: 18;
       stroke-dasharray: 0 428;
       stroke-dashoffset: -308.6;
-      transition: stroke-dasharray 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+      transition: stroke-dasharray 0.95s cubic-bezier(0.25, 1, 0.5, 1) 1.32s;
     }
 
     .fin-charts-grid.is-visible .donut-seg-spend {
@@ -666,17 +666,17 @@
     .bar-fill {
       height: 100%;
       width: 0;
-      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 1.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .fin-charts-grid.is-visible .bar-fill {
       width: var(--target-w);
     }
 
-    .bar-fill.c-teal { background: var(--teal); transition-delay: 0.05s; }
-    .bar-fill.c-pink { background: var(--pink); transition-delay: 0.14s; }
-    .bar-fill.c-gray { background: #6b7280; transition-delay: 0.23s; }
-    .bar-fill.c-muted { background: #b0b7c0; transition-delay: 0.32s; }
+    .bar-fill.c-teal { background: var(--teal); transition-delay: 0.25s; transition-duration: 1.35s; }
+    .bar-fill.c-pink { background: var(--pink); transition-delay: 0.65s; transition-duration: 1.20s; }
+    .bar-fill.c-gray { background: #6b7280; transition-delay: 1.05s; transition-duration: 1.05s; }
+    .bar-fill.c-muted { background: #b0b7c0; transition-delay: 1.40s; transition-duration: 0.90s; }
 
     /* Ledger List (Mobile-friendly no horizontal scroll) */
     .ledger-list {
@@ -1239,7 +1239,7 @@
                 </svg>
                 <div class="donut-center">
                   <span class="donut-center-lbl">집행률</span>
-                  <span class="donut-center-val num">72.2%</span>
+                  <span class="donut-center-val num"><span id="donutPct">72.2</span>%</span>
                 </div>
               </div>
               <div class="donut-legend">
@@ -1702,24 +1702,33 @@
 
   window.addEventListener("scroll", updateActiveNav, { passive: true });
 
-  // Motion graph & count-up animation when SECTION 03 enters viewport
+  // Motion graph & count-up animation when SECTION 03 charts enter center viewport
   const finCharts = document.getElementById("finCharts");
   const countEls = document.querySelectorAll(".count-up");
+  const donutPct = document.getElementById("donutPct");
   let animated = false;
+
+  function easeOutExpo(x) {
+    return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+  }
 
   function runFinancialMotion() {
     if (animated) return;
     animated = true;
     if (finCharts) finCharts.classList.add("is-visible");
-    const duration = 900;
+
+    const duration = 2100;
     const start = performance.now();
     function tick(now) {
       const p = Math.min((now - start) / duration, 1);
-      const ease = 1 - Math.pow(1 - p, 3);
+      const ease = easeOutExpo(p);
       countEls.forEach((el) => {
         const target = Number(el.dataset.target || 0);
         el.textContent = Math.round(target * ease).toLocaleString("ko-KR");
       });
+      if (donutPct) {
+        donutPct.textContent = (72.2 * ease).toFixed(1);
+      }
       if (p < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
@@ -1733,7 +1742,7 @@
           io.disconnect();
         }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.45, rootMargin: "0px 0px -18% 0px" });
     io.observe(finCharts);
   } else {
     runFinancialMotion();
