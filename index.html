@@ -473,35 +473,210 @@
       color: var(--teal);
     }
 
-    .fin-ratio {
-      margin-bottom: 28px;
+    .fin-charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      margin-bottom: 34px;
     }
 
-    .ratio-track {
-      width: 100%;
-      height: 6px;
-      background: var(--surface-alt);
-      overflow: hidden;
+    @media (max-width: 720px) {
+      .fin-charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .fin-chart-card {
+      padding: 24px 22px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
       display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .ratio-spend {
-      background: var(--ink);
-      height: 100%;
-    }
-
-    .ratio-remain {
-      background: var(--teal);
-      height: 100%;
-    }
-
-    .ratio-caption {
+    .chart-head {
       display: flex;
       justify-content: space-between;
-      margin-top: 8px;
-      font-size: 13px;
+      align-items: baseline;
+      margin-bottom: 18px;
+      gap: 8px;
+    }
+
+    .chart-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .chart-meta {
+      font-size: 12px;
       color: var(--ink-muted);
     }
+
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin: 4px 0 8px;
+    }
+
+    .donut-svg-box {
+      position: relative;
+      width: 164px;
+      height: 164px;
+      flex-shrink: 0;
+    }
+
+    .donut-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .donut-track {
+      fill: none;
+      stroke: var(--surface-alt);
+      stroke-width: 18;
+    }
+
+    .donut-seg-spend {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 18;
+      stroke-dasharray: 0 428;
+      transition: stroke-dasharray 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .donut-seg-remain {
+      fill: none;
+      stroke: var(--teal);
+      stroke-width: 18;
+      stroke-dasharray: 0 428;
+      stroke-dashoffset: -308.6;
+      transition: stroke-dasharray 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+    }
+
+    .fin-charts-grid.is-visible .donut-seg-spend {
+      stroke-dasharray: 308.6 428;
+    }
+
+    .fin-charts-grid.is-visible .donut-seg-remain {
+      stroke-dasharray: 118.7 428;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .donut-center-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .donut-center-val {
+      font-size: 25px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .donut-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 145px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .legend-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .legend-amt {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+    }
+
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .bar-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    .bar-item-name {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .bar-item-val {
+      font-size: 13px;
+      color: var(--ink-sub);
+      white-space: nowrap;
+    }
+
+    .bar-item-val strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 9px;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0;
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fin-charts-grid.is-visible .bar-fill {
+      width: var(--target-w);
+    }
+
+    .bar-fill.c-teal { background: var(--teal); transition-delay: 0.05s; }
+    .bar-fill.c-ink { background: var(--ink); transition-delay: 0.14s; }
+    .bar-fill.c-pink { background: var(--pink); transition-delay: 0.23s; }
+    .bar-fill.c-muted { background: #9ca3af; transition-delay: 0.32s; }
 
     /* Ledger List (Mobile-friendly no horizontal scroll) */
     .ledger-list {
@@ -1037,26 +1212,90 @@
         <div class="fin-summary">
           <div class="fin-box">
             <div class="fin-label">총수입</div>
-            <div class="fin-value num">22,836,960원</div>
+            <div class="fin-value num"><span class="count-up" data-target="22836960">22,836,960</span>원</div>
           </div>
           <div class="fin-box">
             <div class="fin-label">총지출</div>
-            <div class="fin-value num">16,495,710원</div>
+            <div class="fin-value num"><span class="count-up" data-target="16495710">16,495,710</span>원</div>
           </div>
           <div class="fin-box">
             <div class="fin-label">잔액 (총수입 - 총지출)</div>
-            <div class="fin-value num">6,341,250원</div>
+            <div class="fin-value num"><span class="count-up" data-target="6341250">6,341,250</span>원</div>
           </div>
         </div>
 
-        <div class="fin-ratio">
-          <div class="ratio-track">
-            <div class="ratio-spend" style="width: 72.23%;"></div>
-            <div class="ratio-remain" style="width: 27.77%;"></div>
+        <div class="fin-charts-grid" id="finCharts">
+          <div class="fin-chart-card">
+            <div class="chart-head">
+              <span class="chart-title">총수입 대비 지출 · 잔액 비율</span>
+              <span class="chart-meta num">총 22,836,960원</span>
+            </div>
+            <div class="donut-wrap">
+              <div class="donut-svg-box">
+                <svg class="donut-svg" viewBox="0 0 164 164" aria-hidden="true">
+                  <circle class="donut-track" cx="82" cy="82" r="68" />
+                  <circle class="donut-seg-spend" cx="82" cy="82" r="68" />
+                  <circle class="donut-seg-remain" cx="82" cy="82" r="68" />
+                </svg>
+                <div class="donut-center">
+                  <span class="donut-center-lbl">집행률</span>
+                  <span class="donut-center-val num">72.2%</span>
+                </div>
+              </div>
+              <div class="donut-legend">
+                <div class="legend-item">
+                  <span class="legend-dot" style="background: var(--ink);"></span>
+                  <div>
+                    <div class="legend-name">총지출 (72.2%)</div>
+                    <div class="legend-amt num">16,495,710원</div>
+                  </div>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-dot" style="background: var(--teal);"></span>
+                  <div>
+                    <div class="legend-name">결산 잔액 (27.8%)</div>
+                    <div class="legend-amt num">6,341,250원</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="ratio-caption">
-            <span>지출 비중 72.2% (16,495,710원)</span>
-            <span>잔액 비중 27.8% (6,341,250원)</span>
+
+          <div class="fin-chart-card">
+            <div class="chart-head">
+              <span class="chart-title">총지출 항목별 구성</span>
+              <span class="chart-meta num">23건 · 16,495,710원</span>
+            </div>
+            <div class="bar-list">
+              <div>
+                <div class="bar-item-head">
+                  <span class="bar-item-name">봉사활동 직접 지원 (7건)</span>
+                  <span class="bar-item-val num"><strong>10,876,710원</strong> · 65.9%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill c-teal" style="--target-w: 65.94%;"></div></div>
+              </div>
+              <div>
+                <div class="bar-item-head">
+                  <span class="bar-item-name">정기모임 · 식비 (6건)</span>
+                  <span class="bar-item-val num"><strong>3,868,000원</strong> · 23.4%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill c-ink" style="--target-w: 23.45%;"></div></div>
+              </div>
+              <div>
+                <div class="bar-item-head">
+                  <span class="bar-item-name">경조사 · 화환 · 축의 (8건)</span>
+                  <span class="bar-item-val num"><strong>1,550,000원</strong> · 9.4%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill c-pink" style="--target-w: 9.40%;"></div></div>
+              </div>
+              <div>
+                <div class="bar-item-head">
+                  <span class="bar-item-name">현수막 · 단체티 제작 (2건)</span>
+                  <span class="bar-item-val num"><strong>201,000원</strong> · 1.2%</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill c-muted" style="--target-w: 1.22%;"></div></div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1462,6 +1701,43 @@
   }
 
   window.addEventListener("scroll", updateActiveNav, { passive: true });
+
+  // Motion graph & count-up animation when SECTION 03 enters viewport
+  const finCharts = document.getElementById("finCharts");
+  const countEls = document.querySelectorAll(".count-up");
+  let animated = false;
+
+  function runFinancialMotion() {
+    if (animated) return;
+    animated = true;
+    if (finCharts) finCharts.classList.add("is-visible");
+    const duration = 900;
+    const start = performance.now();
+    function tick(now) {
+      const p = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      countEls.forEach((el) => {
+        const target = Number(el.dataset.target || 0);
+        el.textContent = Math.round(target * ease).toLocaleString("ko-KR");
+      });
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  if (finCharts && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          runFinancialMotion();
+          io.disconnect();
+        }
+      });
+    }, { threshold: 0.15 });
+    io.observe(finCharts);
+  } else {
+    runFinancialMotion();
+  }
 </script>
 </body>
 </html>
