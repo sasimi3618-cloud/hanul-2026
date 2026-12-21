@@ -1077,10 +1077,11 @@
   }, { passive: true });
 </script>
 
-<audio id="bgmAudio" src="assets/bgm-hanul.mp3" loop preload="auto"></audio>
-<button id="bgmToggle" class="bgm-fab" type="button" aria-label="배경음악 켜기/끄기" aria-pressed="false">
+<div id="ytBgmWrap" aria-hidden="true" style="position:fixed;bottom:0;right:0;width:200px;height:200px;opacity:0.001;pointer-events:none;z-index:-1;overflow:hidden;"><div id="ytBgmPlayer"></div></div>
+<audio id="bgmAudio" src="assets/bgm-hanul.mp3" loop preload="none"></audio>
+<button id="bgmToggle" class="bgm-fab" type="button" aria-label="UN - 파도 배경음악 켜기/끄기" aria-pressed="false">
   <span class="bgm-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-  <span class="bgm-label">배경음악 켜기</span>
+  <span class="bgm-label">UN - 파도 켜기</span>
 </button>
 <script>
 (() => {
@@ -1088,40 +1089,81 @@
   const btn = document.getElementById("bgmToggle");
   const label = btn.querySelector(".bgm-label");
   audio.volume = 0.45;
-  let userPaused = false;
+  let ytPlayer = null;
+  let ytReady = false;
+  let ytFailed = false;
+  let isPlaying = false;
+  let pendingPlay = false;
 
-  function syncUI() {
-    const playing = !audio.paused;
+  function syncUI(playing) {
+    isPlaying = playing;
     btn.classList.toggle("is-playing", playing);
     btn.setAttribute("aria-pressed", String(playing));
-    label.textContent = playing ? "배경음악 재생 중" : "배경음악 켜기";
+    label.textContent = playing ? "UN - 파도 재생 중" : "UN - 파도 켜기";
   }
 
-  function tryPlay() {
-    if (userPaused || !audio.paused) return;
-    audio.play().then(syncUI).catch(syncUI);
-  }
+  window.onYouTubeIframeAPIReady = () => {
+    ytPlayer = new YT.Player("ytBgmPlayer", {
+      width: "200",
+      height: "200",
+      videoId: "QOnlj2HnxhY",
+      playerVars: {
+        autoplay: 0,
+        controls: 0,
+        loop: 1,
+        playlist: "QOnlj2HnxhY",
+        playsinline: 1,
+        rel: 0,
+        origin: window.location.origin
+      },
+      events: {
+        onReady: () => {
+          ytReady = true;
+          ytPlayer.setVolume(70);
+          if (pendingPlay) {
+            pendingPlay = false;
+            ytPlayer.playVideo();
+          }
+        },
+        onStateChange: (e) => {
+          if (e.data === YT.PlayerState.PLAYING) syncUI(true);
+          else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) syncUI(false);
+        },
+        onError: () => {
+          ytFailed = true;
+          if (pendingPlay) {
+            pendingPlay = false;
+            audio.play().then(() => syncUI(true)).catch(() => syncUI(false));
+          }
+        }
+      }
+    });
+  };
+
+  const tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
 
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
-    if (audio.paused) {
-      userPaused = false;
-      audio.play().then(syncUI).catch(syncUI);
+    if (ytFailed) {
+      if (audio.paused) audio.play().then(() => syncUI(true)).catch(() => syncUI(false));
+      else { audio.pause(); syncUI(false); }
+      return;
+    }
+    if (!ytReady || !ytPlayer) {
+      pendingPlay = !pendingPlay;
+      label.textContent = pendingPlay ? "불러오는 중..." : "UN - 파도 켜기";
+      return;
+    }
+    if (isPlaying) {
+      ytPlayer.pauseVideo();
+      syncUI(false);
     } else {
-      userPaused = true;
-      audio.pause();
-      syncUI();
+      ytPlayer.playVideo();
+      syncUI(true);
     }
   });
-
-  // Try autoplay on load; if blocked by browser policy, start on first tap
-  tryPlay();
-  const unlock = (e) => {
-    if (btn.contains(e.target)) return;
-    if (!userPaused && audio.paused) tryPlay();
-    document.removeEventListener("pointerdown", unlock);
-  };
-  document.addEventListener("pointerdown", unlock, { passive: true });
 })();
 </script>
 </body>
