@@ -342,18 +342,21 @@ img { max-width: 100%; }
 .pillar-tag { margin-top: 6px; font-size: 11.5px; letter-spacing: 0.08em; font-weight: 700; color: var(--ink-muted); }
 .pillar-icon {
   flex: none;
-  width: 50px;
-  height: 50px;
-  border-radius: 14px;
-  border: 1px solid #d5e4ff;
-  background: var(--light);
-  color: var(--primary);
+  width: 92px;
+  height: 92px;
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-top: -6px;
 }
-.pillar-icon svg { width: 26px; height: 26px; display: block; }
-.pillar-name { margin-top: 14px; font-size: 19px; font-weight: 800; letter-spacing: -0.03em; }
+.pillar-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 8px 16px rgba(23, 95, 232, 0.14));
+}
+.pillar-name { margin-top: 8px; font-size: 19px; font-weight: 800; letter-spacing: -0.03em; }
 .pillar-desc { margin-top: 6px; font-size: 14.5px; line-height: 1.5; color: var(--ink-sub); }
 
 .ed-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
