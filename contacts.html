@@ -279,9 +279,36 @@
       font-family: inherit;
       font-size: 13px;
       font-weight: 800;
+      text-decoration: none;
       cursor: pointer;
     }
     .btn-save-all:hover { background: #dce9ff; }
+    .kakao-tip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 12px 15px;
+      border-radius: 14px;
+      background: #fef9c3;
+      border: 1px solid #f3e49c;
+      font-size: 13px;
+      font-weight: 700;
+      color: #713f12;
+      line-height: 1.45;
+    }
+    .kakao-tip.is-visible { display: flex; flex-wrap: wrap; }
+    .kakao-ext-btn {
+      flex: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #854d0e;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+    }
     .act-btn.act-call:hover { background: var(--primary-dark); color: #fff; }
     .act-btn.act-copy.is-copied {
       background: #ecfdf5;
@@ -350,9 +377,13 @@
 
   <main class="dir-section">
     <div class="container">
+      <div id="kakaoTip" class="kakao-tip">
+        <span>카톡 안에서 [저장]이 안 열리면 외부 브라우저에서 열어 주세요.</span>
+        <a id="kakaoExtLink" class="kakao-ext-btn" href="#">외부 브라우저로 열기</a>
+      </div>
       <div class="dir-meta-bar">
         <span>표시 중 <strong id="countLabel">35명</strong> · 노란 카드: 신규회원</span>
-        <button id="saveAllBtn" class="btn-save-all" type="button">전체 35명 연락처 저장</button>
+        <a id="saveAllBtn" class="btn-save-all" href="vcf/hanul-all-35.vcf" download="한울봉사단_회원연락처_35명.vcf">전체 35명 연락처 저장</a>
       </div>
       <div id="memberGrid" class="dir-grid"></div>
       <div id="emptyState" class="dir-empty">검색 결과가 없습니다.</div>
@@ -452,7 +483,7 @@
             <span class="member-phone num">${m.phone}</span>
             <div class="member-actions">
               <a class="act-btn act-call" href="tel:${tel}">전화</a>
-              <button class="act-btn act-save" type="button" data-save="${m.no}">저장</button>
+              <a class="act-btn act-save" href="vcf/${String(m.no).padStart(2, "0")}.vcf" download="${m.name}_${m.org}.vcf">저장</a>
               <a class="act-btn" href="sms:${tel}">문자</a>
               <button class="act-btn act-copy" type="button" data-copy="${tel}">복사</button>
             </div>
@@ -462,40 +493,14 @@
     }).join("");
   }
 
-  function makeVCard(m) {
-    const tel = m.phone.replace(/\./g, "-");
-    return [
-      "BEGIN:VCARD",
-      "VERSION:3.0",
-      `N:;${m.name};;;`,
-      `FN:${m.name} (한울봉사단)`,
-      `ORG:${m.org}`,
-      `TEL;TYPE=CELL:${tel}`,
-      `NOTE:한울봉사단 회원${m.role ? " · " + m.role : ""}`,
-      "END:VCARD"
-    ].join("\r\n");
-  }
-
-  function downloadVCard(content, filename) {
-    const blob = new Blob([content], { type: "text/vcard;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  if (/KAKAOTALK/i.test(navigator.userAgent)) {
+    const tip = document.getElementById("kakaoTip");
+    const ext = document.getElementById("kakaoExtLink");
+    ext.href = "kakaotalk://web/openExternal?url=" + encodeURIComponent(location.href);
+    tip.classList.add("is-visible");
   }
 
   grid.addEventListener("click", (e) => {
-    const saveBtn = e.target.closest("[data-save]");
-    if (saveBtn) {
-      const no = Number(saveBtn.dataset.save);
-      const m = MEMBERS.find((x) => x.no === no);
-      if (m) downloadVCard(makeVCard(m), `${m.name}_${m.org}.vcf`);
-      return;
-    }
     const btn = e.target.closest("[data-copy]");
     if (!btn) return;
     const val = btn.dataset.copy;
@@ -507,11 +512,6 @@
         btn.classList.remove("is-copied");
       }, 1400);
     });
-  });
-
-  document.getElementById("saveAllBtn").addEventListener("click", () => {
-    const allVcf = MEMBERS.map(makeVCard).join("\r\n");
-    downloadVCard(allVcf, "한울봉사단_회원연락처_35명.vcf");
   });
 
   searchInput.addEventListener("input", () => {
