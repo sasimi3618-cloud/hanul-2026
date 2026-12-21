@@ -11,1002 +11,38 @@
   <meta property="og:image" content="https://hanul-2026.vercel.app/assets/og-hanul-2026-v4.png" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
-  <style>
-    :root {
-      --bg: #ffffff;
-      --surface: #f7f8fa;
-      --surface-alt: #f1f4f7;
-      --ink: #0c0d10;
-      --ink-sub: #4b5563;
-      --ink-muted: #6b7280;
-      --line: #e5e7eb;
-      --line-strong: #111827;
-      --teal: #0099b8;
-      --teal-soft: #eef9fc;
-      --pink: #e06d97;
-      --pink-soft: #fdf2f6;
-      --max-w: 840px;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      font-size: 18px;
-      line-height: 1.65;
-      letter-spacing: -0.02em;
-      word-break: keep-all;
-    }
-
-    .wrap {
-      width: 100%;
-      overflow-x: clip;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    .num {
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.015em;
-    }
-
-    /* Top Dual Hairline */
-    .top-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      height: 4px;
-      width: 100%;
-    }
-    .top-bar .c1 { background: var(--teal); }
-    .top-bar .c2 { background: var(--pink); }
-
-    /* Hero Header */
-    .hero {
-      padding: 44px 0 36px;
-      border-bottom: 1px solid var(--line);
-      background: var(--bg);
-    }
-
-    .hero-top {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .hero-video-wrap {
-      width: min(680px, 100%);
-      aspect-ratio: 16 / 9;
-      margin: 0 auto 26px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: #eef1f4;
-    }
-
-    .hero-video {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-    }
-
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--teal);
-      margin-bottom: 10px;
-    }
-
-    .hero-title {
-      margin: 0 0 12px;
-      font-size: clamp(33px, 7vw, 46px);
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.035em;
-      color: var(--ink);
-    }
-
-    .hero-desc {
-      margin: 0 0 30px;
-      font-size: 17px;
-      color: var(--ink-sub);
-      max-width: 540px;
-    }
-
-    /* Hero Meta Strip */
-    .hero-kpi-grid {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--line-strong);
-      border-bottom: 1px solid var(--line);
-      background: var(--bg);
-    }
-
-    .hero-kpi {
-      padding: 16px 12px;
-      text-align: left;
-      border-right: 1px solid var(--line);
-    }
-    .hero-kpi:last-child {
-      border-right: none;
-    }
-
-    .hero-kpi-label {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-bottom: 4px;
-    }
-
-    .hero-kpi-val {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--ink);
-      line-height: 1.25;
-    }
-
-    .hero-kpi-val.accent {
-      color: var(--teal);
-    }
-
-    /* Sticky Section Index */
-    .sticky-nav {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav-scroll {
-      display: flex;
-      gap: 0;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 12px;
-    }
-    .nav-scroll::-webkit-scrollbar {
-      display: none;
-    }
-
-    .nav-link {
-      flex: 0 0 auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 13px 12px;
-      font-size: 15.5px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      text-decoration: none;
-      border-bottom: 2px solid transparent;
-      white-space: nowrap;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .nav-link.active,
-    .nav-link:hover {
-      color: var(--ink);
-      border-bottom-color: var(--ink);
-    }
-
-    .nav-num {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--teal);
-    }
-
-    /* Sections */
-    .section {
-      padding: 60px 0;
-      border-bottom: 1px solid var(--line);
-      scroll-margin-top: 52px;
-    }
-
-    .section:last-of-type {
-      border-bottom: none;
-    }
-
-    .sec-head {
-      margin-bottom: 32px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .sec-index {
-      display: inline-block;
-      font-size: 13.5px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      color: var(--teal);
-      margin-bottom: 6px;
-    }
-
-    .sec-title {
-      margin: 0;
-      font-size: clamp(26px, 5.4vw, 33px);
-      font-weight: 800;
-      line-height: 1.25;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-    }
-
-    .sec-sub {
-      margin: 8px 0 0;
-      font-size: 17px;
-      color: var(--ink-sub);
-    }
-
-    .sub-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 40px 0 14px;
-    }
-
-    .sub-head:first-child {
-      margin-top: 0;
-    }
-
-    .sub-title {
-      margin: 0;
-      font-size: 21.5px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-
-    .sub-meta {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-
-    /* 01 Purpose & Executives */
-    .purpose-lead {
-      padding: 16px 20px;
-      background: var(--surface);
-      border-left: 3px solid var(--teal);
-      margin-bottom: 18px;
-    }
-
-    .purpose-lead p {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 600;
-      line-height: 1.55;
-      color: var(--ink);
-    }
-
-    .pillar-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      border-top: 1px solid var(--line);
-      border-left: 1px solid var(--line);
-      margin-bottom: 36px;
-    }
-
-    .pillar-item {
-      padding: 18px 18px;
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background: var(--bg);
-    }
-
-    .pillar-tag {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--teal);
-      margin-bottom: 4px;
-    }
-
-    .pillar-name {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-
-    .pillar-desc {
-      font-size: 16px;
-      color: var(--ink-sub);
-    }
-
-    /* Editorial Table */
-    .ed-table-wrap {
-      width: 100%;
-      border-top: 1px solid var(--line-strong);
-    }
-
-    .ed-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 17px;
-    }
-
-    .ed-table th {
-      text-align: left;
-      padding: 11px 10px;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .ed-table td {
-      padding: 12px 10px;
-      border-bottom: 1px solid var(--line);
-      color: var(--ink);
-      vertical-align: top;
-    }
-
-    .ed-table tr.current-row td {
-      background: var(--teal-soft);
-      font-weight: 700;
-    }
-
-    .ed-table tr.current-row td:first-child {
-      box-shadow: inset 3px 0 0 var(--teal);
-    }
-
-    /* 02 Activities */
-    .activity-list {
-      border-top: 1px solid var(--line-strong);
-    }
-
-    .activity-row {
-      display: grid;
-      grid-template-columns: 118px 1fr auto;
-      gap: 14px;
-      align-items: baseline;
-      padding: 16px 4px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .act-date {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--teal);
-      white-space: nowrap;
-    }
-
-    .act-content {
-      font-size: 17.5px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .act-note {
-      display: block;
-      margin-top: 3px;
-      font-size: 15.5px;
-      font-weight: 400;
-      color: var(--ink-sub);
-    }
-
-    .act-amount {
-      font-size: 17.5px;
-      font-weight: 700;
-      color: var(--ink);
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    .act-amount.pending {
-      font-size: 15.5px;
-      font-weight: 600;
-      color: var(--pink);
-    }
-
-    .total-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 14px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line-strong);
-      font-weight: 800;
-      font-size: 18px;
-    }
-
-    /* 03 Finance Summary */
-    .fin-summary {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 2px solid var(--line-strong);
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 16px;
-    }
-
-    .fin-box {
-      padding: 20px 16px;
-      border-right: 1px solid var(--line);
-    }
-    .fin-box:last-child {
-      border-right: none;
-      background: var(--teal-soft);
-    }
-
-    .fin-label {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-    }
-
-    .fin-value {
-      font-size: clamp(22px, 4.8vw, 28px);
-      font-weight: 800;
-      color: var(--ink);
-      line-height: 1.2;
-    }
-
-    .fin-box:last-child .fin-value {
-      color: var(--teal);
-    }
-
-    .fin-charts-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.35fr;
-      border-top: 1px solid var(--line);
-      border-left: 1px solid var(--line);
-      margin-bottom: 34px;
-    }
-
-    @media (max-width: 720px) {
-      .fin-charts-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .fin-chart-card {
-      padding: 24px 22px;
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .chart-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 18px;
-      gap: 8px;
-    }
-
-    .chart-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .chart-meta {
-      font-size: 13.5px;
-      color: var(--ink-muted);
-    }
-
-    .donut-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-      flex-wrap: wrap;
-      margin: 4px 0 8px;
-    }
-
-    .donut-svg-box {
-      position: relative;
-      width: 164px;
-      height: 164px;
-      flex-shrink: 0;
-    }
-
-    .donut-svg {
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-    }
-
-    .donut-track {
-      fill: none;
-      stroke: var(--surface-alt);
-      stroke-width: 18;
-    }
-
-    .donut-seg-spend {
-      fill: none;
-      stroke: var(--pink);
-      stroke-width: 18;
-      stroke-dasharray: 0 428;
-      transition: stroke-dasharray 1.45s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .donut-seg-remain {
-      fill: none;
-      stroke: var(--teal);
-      stroke-width: 18;
-      stroke-dasharray: 0 428;
-      stroke-dashoffset: -308.6;
-      transition: stroke-dasharray 0.95s cubic-bezier(0.25, 1, 0.5, 1) 1.32s;
-    }
-
-    .fin-charts-grid.is-visible .donut-seg-spend {
-      stroke-dasharray: 308.6 428;
-    }
-
-    .fin-charts-grid.is-visible .donut-seg-remain {
-      stroke-dasharray: 118.7 428;
-    }
-
-    .donut-center {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .donut-center-lbl {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ink-muted);
-    }
-
-    .donut-center-val {
-      font-size: 27px;
-      font-weight: 800;
-      color: var(--ink);
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .donut-legend {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      min-width: 145px;
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-    }
-
-    .legend-dot {
-      width: 10px;
-      height: 10px;
-      margin-top: 5px;
-      flex-shrink: 0;
-    }
-
-    .legend-name {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-
-    .legend-amt {
-      font-size: 14px;
-      color: var(--ink-sub);
-    }
-
-    .bar-list {
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-    }
-
-    .bar-item-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 6px;
-      gap: 8px;
-      font-size: 15px;
-    }
-
-    .bar-item-name {
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .bar-item-val {
-      font-size: 14.5px;
-      color: var(--ink-sub);
-      white-space: nowrap;
-    }
-
-    .bar-item-val strong {
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    .bar-track {
-      width: 100%;
-      height: 9px;
-      background: var(--surface-alt);
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      width: 0;
-      transition: width 1.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .fin-charts-grid.is-visible .bar-fill {
-      width: var(--target-w);
-    }
-
-    .bar-fill.c-teal { background: var(--teal); transition-delay: 0.25s; transition-duration: 1.35s; }
-    .bar-fill.c-pink { background: var(--pink); transition-delay: 0.65s; transition-duration: 1.20s; }
-    .bar-fill.c-gray { background: #6b7280; transition-delay: 1.05s; transition-duration: 1.05s; }
-    .bar-fill.c-muted { background: #b0b7c0; transition-delay: 1.40s; transition-duration: 0.90s; }
-
-    /* Ledger List (Mobile-friendly no horizontal scroll) */
-    .ledger-list {
-      border-top: 1px solid var(--line-strong);
-    }
-
-    .ledger-row {
-      display: grid;
-      grid-template-columns: 32px 76px 1fr auto;
-      gap: 10px;
-      align-items: baseline;
-      padding: 12px 4px;
-      border-bottom: 1px solid var(--line);
-      font-size: 17px;
-    }
-
-    .ledger-no {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--ink-muted);
-    }
-
-    .ledger-date {
-      font-size: 15px;
-      color: var(--ink-sub);
-      white-space: nowrap;
-    }
-
-    .ledger-name {
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .ledger-remark {
-      display: block;
-      font-size: 14.5px;
-      font-weight: 400;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    .ledger-amt {
-      font-weight: 700;
-      color: var(--ink);
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    /* 04 Sponsorship */
-    .spon-summary {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 2px solid var(--line-strong);
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 30px;
-    }
-
-    .spon-box {
-      padding: 18px 16px;
-      border-right: 1px solid var(--line);
-    }
-    .spon-box:last-child {
-      border-right: none;
-      background: var(--pink-soft);
-    }
-    .spon-box:last-child .fin-value {
-      color: var(--pink);
-    }
-
-    .spon-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      border-top: 1px solid var(--line-strong);
-      border-left: 1px solid var(--line);
-    }
-
-    .spon-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      padding: 11px 14px;
-      border-right: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      font-size: 17px;
-    }
-
-    .spon-who {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .spon-no {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      flex: 0 0 auto;
-    }
-
-    .spon-name {
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .spon-note {
-      font-size: 14.5px;
-      color: var(--ink-muted);
-      margin-left: 4px;
-    }
-
-    .spon-amt {
-      font-weight: 700;
-      color: var(--ink);
-      white-space: nowrap;
-      flex: 0 0 auto;
-    }
-
-    .spon-amt.special {
-      color: var(--teal);
-      font-size: 15px;
-    }
-
-    /* 05 2027 Agenda */
-    .agenda-list {
-      border-top: 2px solid var(--line-strong);
-    }
-
-    .agenda-item {
-      display: grid;
-      grid-template-columns: 64px 1fr;
-      gap: 16px;
-      padding: 24px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .agenda-num {
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--teal);
-      line-height: 1.2;
-    }
-
-    .agenda-title {
-      margin: 0 0 10px;
-      font-size: 21.5px;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .agenda-bullets {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .agenda-bullets li {
-      position: relative;
-      padding-left: 14px;
-      margin-bottom: 6px;
-      font-size: 17px;
-      color: var(--ink-sub);
-    }
-
-    .agenda-bullets li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 10px;
-      width: 5px;
-      height: 1.5px;
-      background: var(--ink);
-    }
-
-    .agenda-bullets li.sub-note {
-      padding-left: 24px;
-      color: var(--ink-muted);
-      font-size: 16px;
-    }
-
-    .agenda-bullets li.sub-note::before {
-      left: 10px;
-      background: var(--ink-muted);
-    }
-
-    .fee-compare {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 8px;
-      padding: 10px 16px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      font-size: 17px;
-    }
-
-    .fee-old {
-      color: var(--ink-muted);
-      text-decoration: line-through;
-    }
-
-    .fee-arrow {
-      color: var(--teal);
-      font-weight: 800;
-    }
-
-    .fee-new {
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .fee-diff {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--pink);
-    }
-
-    /* Footer */
-    .footer {
-      padding: 36px 0 56px;
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-      text-align: center;
-      font-size: 15px;
-      color: var(--ink-muted);
-    }
-
-    .footer strong {
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    /* Responsive Mobile (<= 640px) */
-    @media (max-width: 640px) {
-      .hero {
-        padding: 32px 0 26px;
-      }
-
-      .hero-kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .hero-kpi:nth-child(2) {
-        border-right: none;
-      }
-
-      .hero-kpi:nth-child(1),
-      .hero-kpi:nth-child(2) {
-        border-bottom: 1px solid var(--line);
-      }
-
-      .pillar-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .activity-row {
-        grid-template-columns: 1fr auto;
-        gap: 6px 12px;
-      }
-
-      .act-date {
-        grid-column: 1 / -1;
-        font-size: 14.5px;
-      }
-
-      .fin-summary,
-      .spon-summary {
-        grid-template-columns: 1fr;
-      }
-
-      .fin-box,
-      .spon-box {
-        border-right: none;
-        border-bottom: 1px solid var(--line);
-        padding: 15px 14px;
-      }
-
-      .fin-box:last-child,
-      .spon-box:last-child {
-        border-bottom: none;
-      }
-
-      .ledger-row {
-        grid-template-columns: 24px 66px 1fr auto;
-        gap: 6px;
-        font-size: 16px;
-      }
-
-      .spon-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .agenda-item {
-        grid-template-columns: 1fr;
-        gap: 6px;
-        padding: 20px 0;
-      }
-
-      .agenda-num {
-        font-size: 18px;
-      }
-
-      .ed-table th,
-      .ed-table td {
-        padding: 10px 6px;
-        font-size: 15px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="assets/style-v2.css?v=1" />
 </head>
 <body>
 <div class="wrap">
-  <div class="top-bar" aria-hidden="true">
-    <div class="c1"></div>
-    <div class="c2"></div>
+  <div class="top-strip">
+    <div class="top-strip-in">
+      <span class="ts-left"><strong>한울봉사단</strong> · since 2018 · 회원 34명</span>
+      <span class="ts-right">2026 결산 · 2027 운영 및 활동 방향</span>
+    </div>
   </div>
 
-  <!-- HERO -->
   <header class="hero">
     <div class="container">
       <div class="hero-top">
-        <div class="hero-video-wrap">
+        <div class="brand-pill">
+          <img src="assets/hanul-logo.png" alt="한울봉사단 since 2018" />
+        </div>
+        <div class="hero-kicker">HANUL VOLUNTEER · SINCE 2018 · 회원 34명</div>
+        <h1 class="hero-title">
+          <span class="hero-line-dark">2026 결산 <span class="hero-chk">✓</span></span>
+          <span class="hero-line-blue">2027 운영 및 활동 방향</span>
+        </h1>
+        <p class="hero-desc">역대 임원진과 2026년 주요 봉사활동, 수입·지출 결산, 찬조 내역 및 2027년 회의 안건을 한눈에 정리했습니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#sec-finance">2026 결산 보기 <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="#sec-plan">2027 운영 방향</a>
+        </div>
+        <div class="hero-motion">
           <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hanul-video-poster.png" aria-label="한울봉사단 since 2018 모션 로고">
             <source src="assets/hanul-motion.mp4" type="video/mp4" />
           </video>
         </div>
-        <div class="hero-kicker">HANUL VOLUNTEER · SINCE 2018 · 회원 34명</div>
-        <h1 class="hero-title">2026 결산 · 2027 운영 및 활동 방향</h1>
-        <p class="hero-desc">역대 임원진과 2026년 주요 봉사활동, 수입·지출 결산, 찬조 내역 및 2027년 회의 안건을 한눈에 정리했습니다.</p>
       </div>
 
       <div class="hero-kpi-grid">
@@ -1030,6 +66,60 @@
     </div>
   </header>
 
+    <section class="photo-section" aria-label="2026년 한울봉사단 주요 활동 현장">
+    <div class="container">
+      <div class="photo-cards">
+        <article class="photo-card">
+          <img class="photo-bg" src="assets/act-home.jpg" alt="이현동 주거환경 개선 봉사 현장" loading="lazy" />
+          <div class="photo-shade"></div>
+          <div class="photo-content">
+            <h3 class="photo-title">주거환경 개선</h3>
+            <div>
+              <ul class="photo-checks">
+                <li>2월 22일 이현동 투룸 도배</li>
+                <li>중문·냉장고 지원</li>
+                <li>2,090,000원</li>
+              </ul>
+              <a class="photo-btn" href="#sec-activities">봉사활동 보기</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="photo-card">
+          <img class="photo-bg" src="assets/act-outing.jpg" alt="사천 글램핑 1박 야유회 레크리에이션" loading="lazy" />
+          <div class="photo-shade"></div>
+          <div class="photo-content">
+            <h3 class="photo-title">한울과 아이들</h3>
+            <div>
+              <ul class="photo-checks">
+                <li>7월 4일~5일 사천 글램핑</li>
+                <li>아이들과 1박 야유회</li>
+                <li>6,508,110원</li>
+              </ul>
+              <a class="photo-btn" href="#sec-activities">봉사활동 보기</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="photo-card">
+          <img class="photo-bg" src="assets/act-river.jpg" alt="남강 수변 정화활동 현장" loading="lazy" />
+          <div class="photo-shade"></div>
+          <div class="photo-content">
+            <h3 class="photo-title">남강 수변 정화</h3>
+            <div>
+              <ul class="photo-checks">
+                <li>9월 20일</li>
+                <li>특전사 환경관리협회와 합동</li>
+                <li>수변·수중 정화활동</li>
+              </ul>
+              <a class="photo-btn" href="#sec-activities">봉사활동 보기</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- STICKY NAV -->
   <nav class="sticky-nav" aria-label="섹션 바로가기">
     <div class="nav-scroll">
@@ -1042,12 +132,11 @@
   </nav>
 
   <main>
-    <!-- 01. 봉사단 취지 & 역대 임원진 -->
     <section id="sec-intro" class="section">
       <div class="container">
         <div class="sec-head">
           <span class="sec-index">SECTION 01</span>
-          <h2 class="sec-title">봉사활동 취지 및 역대 임원진</h2>
+          <h2 class="sec-title">봉사활동 취지 및 <span class="hl">역대 임원진</span></h2>
           <p class="sec-sub">한울봉사단(회원 34명)의 설립 목적과 2018년부터 이어온 임원진 연혁입니다.</p>
         </div>
 
@@ -1059,26 +148,30 @@
         </div>
 
         <div class="pillar-grid">
-          <div class="pillar-item">
-            <div class="pillar-tag">01 · ENVIRONMENT</div>
-            <div class="pillar-name">주거환경 개선</div>
-            <div class="pillar-desc">노후 주택 도배 및 집수리</div>
-          </div>
-          <div class="pillar-item">
-            <div class="pillar-tag">02 · MAINTENANCE</div>
-            <div class="pillar-name">주거환경 정비</div>
-            <div class="pillar-desc">주거공간 청소 및 정리정돈</div>
-          </div>
-          <div class="pillar-item">
-            <div class="pillar-tag">03 · LIVING</div>
-            <div class="pillar-name">생활환경 지원</div>
-            <div class="pillar-desc">냉장고, 가전제품 및 생활필수품 지원</div>
-          </div>
-          <div class="pillar-item">
-            <div class="pillar-tag">04 · CHILDREN</div>
-            <div class="pillar-name">아동생활 지원</div>
-            <div class="pillar-desc">아이들에게 필요한 물품 및 생필품 지원</div>
-          </div>
+        <div class="pillar-item">
+          <div class="pillar-num num">01</div>
+          <div class="pillar-tag">ENVIRONMENT</div>
+          <div class="pillar-name">주거환경 개선</div>
+          <div class="pillar-desc">노후 주택 도배 및 집수리</div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-num num">02</div>
+          <div class="pillar-tag">MAINTENANCE</div>
+          <div class="pillar-name">주거환경 정비</div>
+          <div class="pillar-desc">주거공간 청소 및 정리정돈</div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-num num">03</div>
+          <div class="pillar-tag">LIVING</div>
+          <div class="pillar-name">생활환경 지원</div>
+          <div class="pillar-desc">냉장고, 가전제품 및 생활필수품 지원</div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-num num">04</div>
+          <div class="pillar-tag">CHILDREN</div>
+          <div class="pillar-name">아동생활 지원</div>
+          <div class="pillar-desc">아이들에게 필요한 물품 및 생필품 지원</div>
+        </div>
         </div>
 
         <div class="sub-head">
@@ -1098,21 +191,21 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr class="">
                 <td class="num">2018~2019</td>
                 <td>강명찬(초대)</td>
                 <td>정현우</td>
                 <td>이경미</td>
                 <td>김연화</td>
               </tr>
-              <tr>
+              <tr class="">
                 <td class="num">2020~2023</td>
                 <td>정현우</td>
                 <td>김연화</td>
                 <td>故 이두형</td>
                 <td>김연화</td>
               </tr>
-              <tr>
+              <tr class="">
                 <td class="num">2024~2025</td>
                 <td>김동호</td>
                 <td>최원준</td>
@@ -1132,65 +225,57 @@
       </div>
     </section>
 
-    <!-- 02. 2026년 주요 봉사활동 -->
     <section id="sec-activities" class="section">
       <div class="container">
         <div class="sec-head">
           <span class="sec-index">SECTION 02</span>
-          <h2 class="sec-title">2026년 주요 봉사활동 현황</h2>
+          <h2 class="sec-title">2026년 <span class="hl">주요 봉사활동</span> 현황</h2>
           <p class="sec-sub">2026년 한 해 동안 진행된 주요 주거환경 개선, 야유회, 정화 및 나눔 활동 내역입니다.</p>
         </div>
 
+        <div class="chip-flow" aria-label="2026년 주요 봉사활동 진행 월">
+          <span class="chip">2월</span>
+          <span class="arrow" aria-hidden="true">→</span>
+<span class="chip">5월</span>
+          <span class="arrow" aria-hidden="true">→</span>
+<span class="chip">7월</span>
+          <span class="arrow" aria-hidden="true">→</span>
+<span class="chip">9월</span>
+          <span class="arrow" aria-hidden="true">→</span>
+<span class="chip">12월</span>
+        </div>
+
         <div class="activity-list">
-          <div class="activity-row">
-            <div class="act-date num">2월 22일</div>
-            <div class="act-content">
-              이현동 투룸도배, 가전제품전달 및 정리정돈
-              <span class="act-note">(중문, 냉장고 지원)</span>
-            </div>
-            <div class="act-amount num">2,090,000원</div>
-          </div>
-
-          <div class="activity-row">
-            <div class="act-date num">5월 29일~30일</div>
-            <div class="act-content">
-              아이들 방 전기판넬 및 콘센트교체
-              <span class="act-note">(정현우고문님 답사 및 공사)</span>
-            </div>
-            <div class="act-amount num">1,370,600원</div>
-          </div>
-
-          <div class="activity-row">
-            <div class="act-date num">7월 4일~5일</div>
-            <div class="act-content">
-              사천 하크베리빌 글램핑에서 한울봉사단과 아이들 1박 야유회
-            </div>
-            <div class="act-amount num">6,508,110원</div>
-          </div>
-
-          <div class="activity-row">
-            <div class="act-date num">9월 13일</div>
-            <div class="act-content">
-              이현동 주거환경개선 (침대와 커튼지원)
-            </div>
-            <div class="act-amount num">696,000원</div>
-          </div>
-
-          <div class="activity-row">
-            <div class="act-date num">9월 20일</div>
-            <div class="act-content">
-              경남·진주특전사 환경관리협회와 한울봉사단 남강 수변·수중 정화활동
-            </div>
-            <div class="act-amount num">-</div>
-          </div>
-
-          <div class="activity-row">
-            <div class="act-date num">12월 20일</div>
-            <div class="act-content">
-              동진주라이온스와 한울봉사단 김치나눔 행사
-            </div>
-            <div class="act-amount pending">추후통보</div>
-          </div>
+        <article class="activity-row">
+          <div class="act-date num">2월 22일</div>
+          <div class="act-content">이현동 투룸도배, 가전제품전달 및 정리정돈<span class="act-note">(중문, 냉장고 지원)</span></div>
+          <div class="act-amount num">2,090,000원</div>
+        </article>
+        <article class="activity-row">
+          <div class="act-date num">5월 29일~30일</div>
+          <div class="act-content">아이들 방 전기판넬 및 콘센트교체<span class="act-note">(정현우고문님 답사 및 공사)</span></div>
+          <div class="act-amount num">1,370,600원</div>
+        </article>
+        <article class="activity-row">
+          <div class="act-date num">7월 4일~5일</div>
+          <div class="act-content">사천 하크베리빌 글램핑에서 한울봉사단과 아이들 1박 야유회</div>
+          <div class="act-amount num">6,508,110원</div>
+        </article>
+        <article class="activity-row">
+          <div class="act-date num">9월 13일</div>
+          <div class="act-content">이현동 주거환경개선 (침대와 커튼지원)</div>
+          <div class="act-amount num">696,000원</div>
+        </article>
+        <article class="activity-row">
+          <div class="act-date num">9월 20일</div>
+          <div class="act-content">경남·진주특전사 환경관리협회와 한울봉사단 남강 수변·수중 정화활동</div>
+          <div class="act-amount num">-</div>
+        </article>
+        <article class="activity-row">
+          <div class="act-date num">12월 20일</div>
+          <div class="act-content">동진주라이온스와 한울봉사단 김치나눔 행사</div>
+          <div class="act-amount pending num">추후통보</div>
+        </article>
         </div>
 
         <div class="total-bar">
@@ -1200,484 +285,480 @@
       </div>
     </section>
 
-    <!-- 03. 2026년 수입 · 지출 결산 -->
-    <section id="sec-finance" class="section">
+    <section class="dark-band" aria-label="2026년 한울봉사단 요약">
       <div class="container">
-        <div class="sec-head">
-          <span class="sec-index">SECTION 03</span>
-          <h2 class="sec-title">2026년 수입 및 지출 결산</h2>
-          <p class="sec-sub">이월 회비, 회원 회비, 찬조 입금 및 2026년 전체 지출 내역입니다.</p>
-        </div>
-
-        <div class="fin-summary">
-          <div class="fin-box">
-            <div class="fin-label">총수입</div>
-            <div class="fin-value num"><span class="count-up" data-target="22836960">22,836,960</span>원</div>
-          </div>
-          <div class="fin-box">
-            <div class="fin-label">총지출</div>
-            <div class="fin-value num"><span class="count-up" data-target="16495710">16,495,710</span>원</div>
-          </div>
-          <div class="fin-box">
-            <div class="fin-label">잔액 (총수입 - 총지출)</div>
-            <div class="fin-value num"><span class="count-up" data-target="6341250">6,341,250</span>원</div>
-          </div>
-        </div>
-
-        <div class="fin-charts-grid" id="finCharts">
-          <div class="fin-chart-card">
-            <div class="chart-head">
-              <span class="chart-title">총수입 대비 지출 · 잔액 비율</span>
-              <span class="chart-meta num">총 22,836,960원</span>
-            </div>
-            <div class="donut-wrap">
-              <div class="donut-svg-box">
-                <svg class="donut-svg" viewBox="0 0 164 164" aria-hidden="true">
-                  <circle class="donut-track" cx="82" cy="82" r="68" />
-                  <circle class="donut-seg-spend" cx="82" cy="82" r="68" />
-                  <circle class="donut-seg-remain" cx="82" cy="82" r="68" />
-                </svg>
-                <div class="donut-center">
-                  <span class="donut-center-lbl">집행률</span>
-                  <span class="donut-center-val num"><span id="donutPct">72.2</span>%</span>
-                </div>
-              </div>
-              <div class="donut-legend">
-                <div class="legend-item">
-                  <span class="legend-dot" style="background: var(--pink);"></span>
-                  <div>
-                    <div class="legend-name">총지출 (72.2%)</div>
-                    <div class="legend-amt num">16,495,710원</div>
-                  </div>
-                </div>
-                <div class="legend-item">
-                  <span class="legend-dot" style="background: var(--teal);"></span>
-                  <div>
-                    <div class="legend-name">결산 잔액 (27.8%)</div>
-                    <div class="legend-amt num">6,341,250원</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="fin-chart-card">
-            <div class="chart-head">
-              <span class="chart-title">총지출 항목별 구성</span>
-              <span class="chart-meta num">23건 · 16,495,710원</span>
-            </div>
-            <div class="bar-list">
-              <div>
-                <div class="bar-item-head">
-                  <span class="bar-item-name">봉사활동 직접 지원 (7건)</span>
-                  <span class="bar-item-val num"><strong>10,876,710원</strong> · 65.9%</span>
-                </div>
-                <div class="bar-track"><div class="bar-fill c-teal" style="--target-w: 65.94%;"></div></div>
-              </div>
-              <div>
-                <div class="bar-item-head">
-                  <span class="bar-item-name">정기모임 · 식비 (6건)</span>
-                  <span class="bar-item-val num"><strong>3,868,000원</strong> · 23.4%</span>
-                </div>
-                <div class="bar-track"><div class="bar-fill c-pink" style="--target-w: 23.45%;"></div></div>
-              </div>
-              <div>
-                <div class="bar-item-head">
-                  <span class="bar-item-name">경조사 · 화환 · 축의 (8건)</span>
-                  <span class="bar-item-val num"><strong>1,550,000원</strong> · 9.4%</span>
-                </div>
-                <div class="bar-track"><div class="bar-fill c-gray" style="--target-w: 9.40%;"></div></div>
-              </div>
-              <div>
-                <div class="bar-item-head">
-                  <span class="bar-item-name">현수막 · 단체티 제작 (2건)</span>
-                  <span class="bar-item-val num"><strong>201,000원</strong> · 1.2%</span>
-                </div>
-                <div class="bar-track"><div class="bar-fill c-muted" style="--target-w: 1.22%;"></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 수입 내역 -->
-        <div class="sub-head">
-          <h3 class="sub-title">수입 내역</h3>
-          <span class="sub-meta num">9건 · 합계 22,836,960원</span>
-        </div>
-
-        <div class="ledger-list">
-          <div class="ledger-row">
-            <div class="ledger-no num">1</div>
-            <div class="ledger-date">-</div>
-            <div class="ledger-name">2025년 적립회비 이월<span class="ledger-remark">강명찬, 김동호, 김연화 26년도 회비 포함</span></div>
-            <div class="ledger-amt num">7,098,473원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">2</div>
-            <div class="ledger-date">-</div>
-            <div class="ledger-name">28명 회원회비</div>
-            <div class="ledger-amt num">8,400,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">3</div>
-            <div class="ledger-date">-</div>
-            <div class="ledger-name">3명 신규회원회비<span class="ledger-remark">김예경, 김부성, 주광훈</span></div>
-            <div class="ledger-amt num">450,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">4</div>
-            <div class="ledger-date num">2월 27일</div>
-            <div class="ledger-name">제일로타리식대비<span class="ledger-remark">이현동숯골 봉사후 입금</span></div>
-            <div class="ledger-amt num">300,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">5</div>
-            <div class="ledger-date num">2월 25일</div>
-            <div class="ledger-name">최표경찬조</div>
-            <div class="ledger-amt num">100,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">6</div>
-            <div class="ledger-date num">5월 27일</div>
-            <div class="ledger-name">강명찬찬조</div>
-            <div class="ledger-amt num">1,300,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">7</div>
-            <div class="ledger-date num">7월 4일</div>
-            <div class="ledger-name">봉사찬조<span class="ledger-remark">사천하크베리빌</span></div>
-            <div class="ledger-amt num">4,898,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">8</div>
-            <div class="ledger-date num">9월 13일</div>
-            <div class="ledger-name">최원준찬조</div>
-            <div class="ledger-amt num">243,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">9</div>
-            <div class="ledger-date">-</div>
-            <div class="ledger-name">이자</div>
-            <div class="ledger-amt num">47,487원</div>
-          </div>
-        </div>
-        <div class="total-bar">
-          <span>수입합계</span>
-          <span class="num">22,836,960원</span>
-        </div>
-
-        <!-- 지출 내역 -->
-        <div class="sub-head">
-          <h3 class="sub-title">지출 내역</h3>
-          <span class="sub-meta num">23건 · 합계 16,495,710원</span>
-        </div>
-
-        <div class="ledger-list">
-          <div class="ledger-row">
-            <div class="ledger-no num">1</div>
-            <div class="ledger-date num">2월 20일</div>
-            <div class="ledger-name">모임 서바식당 식비</div>
-            <div class="ledger-amt num">500,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">2</div>
-            <div class="ledger-date num">2월 25일</div>
-            <div class="ledger-name">최치영 화환</div>
-            <div class="ledger-amt num">50,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">3</div>
-            <div class="ledger-date num">2월 27일</div>
-            <div class="ledger-name">조호열·배성일·임지영 결혼축하금</div>
-            <div class="ledger-amt num">900,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">4</div>
-            <div class="ledger-date num">2월 27일</div>
-            <div class="ledger-name">봉사 냉장고<span class="ledger-remark">이현동한주맨션뒤</span></div>
-            <div class="ledger-amt num">1,259,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">5</div>
-            <div class="ledger-date num">3월 19일</div>
-            <div class="ledger-name">봉사 중문<span class="ledger-remark">이현동한주맨션뒤</span></div>
-            <div class="ledger-amt num">800,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">6</div>
-            <div class="ledger-date num">3월 28일</div>
-            <div class="ledger-name">모임 서바식당 식비</div>
-            <div class="ledger-amt num">930,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">7</div>
-            <div class="ledger-date num">4월 30일</div>
-            <div class="ledger-name">조규일시장님 사무실개소식화분</div>
-            <div class="ledger-amt num">100,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">8</div>
-            <div class="ledger-date num">5월 15일</div>
-            <div class="ledger-name">최표경 개업화분</div>
-            <div class="ledger-amt num">50,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">9</div>
-            <div class="ledger-date num">5월 25일</div>
-            <div class="ledger-name">한울현수막 2장</div>
-            <div class="ledger-amt num">60,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">10</div>
-            <div class="ledger-date num">5월 27일</div>
-            <div class="ledger-name">모임 서바식당 식비</div>
-            <div class="ledger-amt num">1,300,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">11</div>
-            <div class="ledger-date num">5월 27일</div>
-            <div class="ledger-name">와바라이브<span class="ledger-remark">(30일이체)</span></div>
-            <div class="ledger-amt num">378,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">12</div>
-            <div class="ledger-date num">6월 1일</div>
-            <div class="ledger-name">봉사 아이방<span class="ledger-remark">칠암아동지역센터</span></div>
-            <div class="ledger-amt num">1,370,600원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">13</div>
-            <div class="ledger-date num">6월 9일</div>
-            <div class="ledger-name">교육청 돌봄화환 (센터개소식)</div>
-            <div class="ledger-amt num">50,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">14</div>
-            <div class="ledger-date num">6월 20일</div>
-            <div class="ledger-name">강명찬고문님 개업화분</div>
-            <div class="ledger-amt num">50,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">15</div>
-            <div class="ledger-date num">7월 4일</div>
-            <div class="ledger-name">봉사겸 야유회<span class="ledger-remark">글램핑총지출</span></div>
-            <div class="ledger-amt num">6,508,110원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">16</div>
-            <div class="ledger-date num">8월 19일</div>
-            <div class="ledger-name">함소영 개업화분</div>
-            <div class="ledger-amt num">50,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">17</div>
-            <div class="ledger-date num">9월 6일</div>
-            <div class="ledger-name">한상현 돌잔치 축의금</div>
-            <div class="ledger-amt num">300,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">18</div>
-            <div class="ledger-date num">9월 8일</div>
-            <div class="ledger-name">봉사 침대/착불<span class="ledger-remark">이현동숯골봉사</span></div>
-            <div class="ledger-amt num">331,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">19</div>
-            <div class="ledger-date num">9월 8일</div>
-            <div class="ledger-name">봉사후 점심(락영루)<span class="ledger-remark">이현동숯골봉사(13일이체)</span></div>
-            <div class="ledger-amt num">243,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">20</div>
-            <div class="ledger-date num">9월 8일</div>
-            <div class="ledger-name">봉사 카드(커텐)<span class="ledger-remark">이현동숯골봉사(22일이체)</span></div>
-            <div class="ledger-amt num">365,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">21</div>
-            <div class="ledger-date num">10월 31일</div>
-            <div class="ledger-name">모임 왕돈솥투껑 식비</div>
-            <div class="ledger-amt num">430,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">22</div>
-            <div class="ledger-date num">10월 31일</div>
-            <div class="ledger-name">와바라이브</div>
-            <div class="ledger-amt num">330,000원</div>
-          </div>
-          <div class="ledger-row">
-            <div class="ledger-no num">23</div>
-            <div class="ledger-date num">11월 13일</div>
-            <div class="ledger-name">단체티샘플</div>
-            <div class="ledger-amt num">141,000원</div>
-          </div>
-        </div>
-        <div class="total-bar">
-          <span>지출합계</span>
-          <span class="num">16,495,710원</span>
+        <div class="db-kicker">HANUL 2026 IN NUMBERS</div>
+        <h2 class="db-title">한 해의 기록을 <span>숫자로</span></h2>
+        <p class="db-sub">회원 34명이 함께한 6건의 주요 봉사활동 · 10,664,710원</p>
+        <div class="db-grid">
+          <div><span>회원</span><strong>34명</strong></div>
+          <div><span>주요 봉사활동</span><strong>6건</strong></div>
+          <div><span>봉사활동 지원</span><strong>10,664,710원</strong></div>
         </div>
       </div>
     </section>
 
-    <!-- 04. 2026년 찬조 내역 -->
-    <section id="sec-sponsorship" class="section">
-      <div class="container">
-        <div class="sec-head">
-          <span class="sec-index">SECTION 04</span>
-          <h2 class="sec-title">2026년 한울봉사단 찬조 내역</h2>
-          <p class="sec-sub">올 한 해 한울봉사단 활동을 위해 마음을 보태주신 분들의 소중한 찬조 내역입니다.</p>
-        </div>
+<section class="section" id="sec-finance">
+<div class="container">
+<div class="sec-head">
+<span class="sec-index">SECTION 03</span>
+<h2 class="sec-title">2026년 <span class="hl">수입 및 지출</span> 결산</h2>
+<p class="sec-sub">이월 회비, 회원 회비, 찬조 입금 및 2026년 전체 지출 내역입니다.</p>
+</div>
+<div class="fin-summary">
+<div class="fin-box">
+<div class="fin-label">총수입</div>
+<div class="fin-value num"><span class="count-up" data-target="22836960">22,836,960</span>원</div>
+</div>
+<div class="fin-box">
+<div class="fin-label">총지출</div>
+<div class="fin-value num"><span class="count-up" data-target="16495710">16,495,710</span>원</div>
+</div>
+<div class="fin-box">
+<div class="fin-label">잔액 (총수입 - 총지출)</div>
+<div class="fin-value num"><span class="count-up" data-target="6341250">6,341,250</span>원</div>
+</div>
+</div>
+<div class="fin-charts-grid" id="finCharts">
+<div class="fin-chart-card">
+<div class="chart-head">
+<span class="chart-title">총수입 대비 지출 · 잔액 비율</span>
+<span class="chart-meta num">총 22,836,960원</span>
+</div>
+<div class="donut-wrap">
+<div class="donut-svg-box">
+<svg aria-hidden="true" class="donut-svg" viewbox="0 0 164 164">
+<circle class="donut-track" cx="82" cy="82" r="68"></circle>
+<circle class="donut-seg-spend" cx="82" cy="82" r="68"></circle>
+<circle class="donut-seg-remain" cx="82" cy="82" r="68"></circle>
+</svg>
+<div class="donut-center">
+<span class="donut-center-lbl">집행률</span>
+<span class="donut-center-val num"><span id="donutPct">72.2</span>%</span>
+</div>
+</div>
+<div class="donut-legend">
+<div class="legend-item">
+<span class="legend-dot" style="background: var(--pink);"></span>
+<div>
+<div class="legend-name">총지출 (72.2%)</div>
+<div class="legend-amt num">16,495,710원</div>
+</div>
+</div>
+<div class="legend-item">
+<span class="legend-dot" style="background: var(--teal);"></span>
+<div>
+<div class="legend-name">결산 잔액 (27.8%)</div>
+<div class="legend-amt num">6,341,250원</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="fin-chart-card">
+<div class="chart-head">
+<span class="chart-title">총지출 항목별 구성</span>
+<span class="chart-meta num">23건 · 16,495,710원</span>
+</div>
+<div class="bar-list">
+<div>
+<div class="bar-item-head">
+<span class="bar-item-name">봉사활동 직접 지원 (7건)</span>
+<span class="bar-item-val num"><strong>10,876,710원</strong> · 65.9%</span>
+</div>
+<div class="bar-track"><div class="bar-fill c-teal" style="--target-w: 65.94%;"></div></div>
+</div>
+<div>
+<div class="bar-item-head">
+<span class="bar-item-name">정기모임 · 식비 (6건)</span>
+<span class="bar-item-val num"><strong>3,868,000원</strong> · 23.4%</span>
+</div>
+<div class="bar-track"><div class="bar-fill c-pink" style="--target-w: 23.45%;"></div></div>
+</div>
+<div>
+<div class="bar-item-head">
+<span class="bar-item-name">경조사 · 화환 · 축의 (8건)</span>
+<span class="bar-item-val num"><strong>1,550,000원</strong> · 9.4%</span>
+</div>
+<div class="bar-track"><div class="bar-fill c-gray" style="--target-w: 9.40%;"></div></div>
+</div>
+<div>
+<div class="bar-item-head">
+<span class="bar-item-name">현수막 · 단체티 제작 (2건)</span>
+<span class="bar-item-val num"><strong>201,000원</strong> · 1.2%</span>
+</div>
+<div class="bar-track"><div class="bar-fill c-muted" style="--target-w: 1.22%;"></div></div>
+</div>
+</div>
+</div>
+</div>
+<!-- 수입 내역 -->
+<div class="sub-head">
+<h3 class="sub-title">수입 내역</h3>
+<span class="sub-meta num">9건 · 합계 22,836,960원</span>
+</div>
+<div class="ledger-list">
+<div class="ledger-row">
+<div class="ledger-no num">1</div>
+<div class="ledger-date">-</div>
+<div class="ledger-name">2025년 적립회비 이월<span class="ledger-remark">강명찬, 김동호, 김연화 26년도 회비 포함</span></div>
+<div class="ledger-amt num">7,098,473원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">2</div>
+<div class="ledger-date">-</div>
+<div class="ledger-name">28명 회원회비</div>
+<div class="ledger-amt num">8,400,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">3</div>
+<div class="ledger-date">-</div>
+<div class="ledger-name">3명 신규회원회비<span class="ledger-remark">김예경, 김부성, 주광훈</span></div>
+<div class="ledger-amt num">450,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">4</div>
+<div class="ledger-date num">2월 27일</div>
+<div class="ledger-name">제일로타리식대비<span class="ledger-remark">이현동숯골 봉사후 입금</span></div>
+<div class="ledger-amt num">300,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">5</div>
+<div class="ledger-date num">2월 25일</div>
+<div class="ledger-name">최표경찬조</div>
+<div class="ledger-amt num">100,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">6</div>
+<div class="ledger-date num">5월 27일</div>
+<div class="ledger-name">강명찬찬조</div>
+<div class="ledger-amt num">1,300,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">7</div>
+<div class="ledger-date num">7월 4일</div>
+<div class="ledger-name">봉사찬조<span class="ledger-remark">사천하크베리빌</span></div>
+<div class="ledger-amt num">4,898,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">8</div>
+<div class="ledger-date num">9월 13일</div>
+<div class="ledger-name">최원준찬조</div>
+<div class="ledger-amt num">243,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">9</div>
+<div class="ledger-date">-</div>
+<div class="ledger-name">이자</div>
+<div class="ledger-amt num">47,487원</div>
+</div>
+</div>
+<div class="total-bar">
+<span>수입합계</span>
+<span class="num">22,836,960원</span>
+</div>
+<!-- 지출 내역 -->
+<div class="sub-head">
+<h3 class="sub-title">지출 내역</h3>
+<span class="sub-meta num">23건 · 합계 16,495,710원</span>
+</div>
+<div class="ledger-list">
+<div class="ledger-row">
+<div class="ledger-no num">1</div>
+<div class="ledger-date num">2월 20일</div>
+<div class="ledger-name">모임 서바식당 식비</div>
+<div class="ledger-amt num">500,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">2</div>
+<div class="ledger-date num">2월 25일</div>
+<div class="ledger-name">최치영 화환</div>
+<div class="ledger-amt num">50,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">3</div>
+<div class="ledger-date num">2월 27일</div>
+<div class="ledger-name">조호열·배성일·임지영 결혼축하금</div>
+<div class="ledger-amt num">900,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">4</div>
+<div class="ledger-date num">2월 27일</div>
+<div class="ledger-name">봉사 냉장고<span class="ledger-remark">이현동한주맨션뒤</span></div>
+<div class="ledger-amt num">1,259,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">5</div>
+<div class="ledger-date num">3월 19일</div>
+<div class="ledger-name">봉사 중문<span class="ledger-remark">이현동한주맨션뒤</span></div>
+<div class="ledger-amt num">800,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">6</div>
+<div class="ledger-date num">3월 28일</div>
+<div class="ledger-name">모임 서바식당 식비</div>
+<div class="ledger-amt num">930,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">7</div>
+<div class="ledger-date num">4월 30일</div>
+<div class="ledger-name">조규일시장님 사무실개소식화분</div>
+<div class="ledger-amt num">100,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">8</div>
+<div class="ledger-date num">5월 15일</div>
+<div class="ledger-name">최표경 개업화분</div>
+<div class="ledger-amt num">50,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">9</div>
+<div class="ledger-date num">5월 25일</div>
+<div class="ledger-name">한울현수막 2장</div>
+<div class="ledger-amt num">60,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">10</div>
+<div class="ledger-date num">5월 27일</div>
+<div class="ledger-name">모임 서바식당 식비</div>
+<div class="ledger-amt num">1,300,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">11</div>
+<div class="ledger-date num">5월 27일</div>
+<div class="ledger-name">와바라이브<span class="ledger-remark">(30일이체)</span></div>
+<div class="ledger-amt num">378,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">12</div>
+<div class="ledger-date num">6월 1일</div>
+<div class="ledger-name">봉사 아이방<span class="ledger-remark">칠암아동지역센터</span></div>
+<div class="ledger-amt num">1,370,600원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">13</div>
+<div class="ledger-date num">6월 9일</div>
+<div class="ledger-name">교육청 돌봄화환 (센터개소식)</div>
+<div class="ledger-amt num">50,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">14</div>
+<div class="ledger-date num">6월 20일</div>
+<div class="ledger-name">강명찬고문님 개업화분</div>
+<div class="ledger-amt num">50,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">15</div>
+<div class="ledger-date num">7월 4일</div>
+<div class="ledger-name">봉사겸 야유회<span class="ledger-remark">글램핑총지출</span></div>
+<div class="ledger-amt num">6,508,110원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">16</div>
+<div class="ledger-date num">8월 19일</div>
+<div class="ledger-name">함소영 개업화분</div>
+<div class="ledger-amt num">50,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">17</div>
+<div class="ledger-date num">9월 6일</div>
+<div class="ledger-name">한상현 돌잔치 축의금</div>
+<div class="ledger-amt num">300,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">18</div>
+<div class="ledger-date num">9월 8일</div>
+<div class="ledger-name">봉사 침대/착불<span class="ledger-remark">이현동숯골봉사</span></div>
+<div class="ledger-amt num">331,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">19</div>
+<div class="ledger-date num">9월 8일</div>
+<div class="ledger-name">봉사후 점심(락영루)<span class="ledger-remark">이현동숯골봉사(13일이체)</span></div>
+<div class="ledger-amt num">243,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">20</div>
+<div class="ledger-date num">9월 8일</div>
+<div class="ledger-name">봉사 카드(커텐)<span class="ledger-remark">이현동숯골봉사(22일이체)</span></div>
+<div class="ledger-amt num">365,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">21</div>
+<div class="ledger-date num">10월 31일</div>
+<div class="ledger-name">모임 왕돈솥투껑 식비</div>
+<div class="ledger-amt num">430,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">22</div>
+<div class="ledger-date num">10월 31일</div>
+<div class="ledger-name">와바라이브</div>
+<div class="ledger-amt num">330,000원</div>
+</div>
+<div class="ledger-row">
+<div class="ledger-no num">23</div>
+<div class="ledger-date num">11월 13일</div>
+<div class="ledger-name">단체티샘플</div>
+<div class="ledger-amt num">141,000원</div>
+</div>
+</div>
+<div class="total-bar">
+<span>지출합계</span>
+<span class="num">16,495,710원</span>
+</div>
+</div>
+</section>
 
-        <div class="spon-summary">
-          <div class="spon-box">
-            <div class="fin-label">현금 찬조합계</div>
-            <div class="fin-value num">11,741,000원</div>
-          </div>
-          <div class="spon-box">
-            <div class="fin-label">물품 찬조합계(고기+회)</div>
-            <div class="fin-value num">490,000원</div>
-          </div>
-          <div class="spon-box">
-            <div class="fin-label">총 찬조합계 (기타 현수막/식사별도)</div>
-            <div class="fin-value num">12,231,000원</div>
-          </div>
-        </div>
+<section class="section" id="sec-sponsorship">
+<div class="container">
+<div class="sec-head">
+<span class="sec-index">SECTION 04</span>
+<h2 class="sec-title">2026년 한울봉사단 <span class="hl">찬조 내역</span></h2>
+<p class="sec-sub">올 한 해 한울봉사단 활동을 위해 마음을 보태주신 분들의 소중한 찬조 내역입니다.</p>
+</div>
+<div class="spon-summary">
+<div class="spon-box">
+<div class="fin-label">현금 찬조합계</div>
+<div class="fin-value num">11,741,000원</div>
+</div>
+<div class="spon-box">
+<div class="fin-label">물품 찬조합계(고기+회)</div>
+<div class="fin-value num">490,000원</div>
+</div>
+<div class="spon-box">
+<div class="fin-label">총 찬조합계 (기타 현수막/식사별도)</div>
+<div class="fin-value num">12,231,000원</div>
+</div>
+</div>
+<!-- 4-1 식사·상품권 찬조 -->
+<div class="sub-head">
+<h3 class="sub-title">식사·상품권 찬조</h3>
+<span class="sub-meta num">4건 · 합계 2,143,000원</span>
+</div>
+<div class="spon-grid">
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">1</span><span class="spon-name">강명찬고문님</span><span class="spon-note">식사</span></div><div class="spon-amt num">1,300,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">2</span><span class="spon-name">김동호단장님</span><span class="spon-note">김장</span></div><div class="spon-amt num">500,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">3</span><span class="spon-name">최원준</span><span class="spon-note">식사</span></div><div class="spon-amt num">243,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">4</span><span class="spon-name">최표경</span><span class="spon-note">식사</span></div><div class="spon-amt num">100,000원</div></div>
+</div>
+<!-- 4-2 사천(글램핑)봉사 찬조 -->
+<div class="sub-head">
+<h3 class="sub-title">사천(글램핑)봉사 찬조</h3>
+<span class="sub-meta num">22건 · 합계 4,898,000원</span>
+</div>
+<div class="spon-grid">
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">1</span><span class="spon-name">강명찬고문님</span></div><div class="spon-amt num">1,000,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">2</span><span class="spon-name">김동호단장님</span></div><div class="spon-amt num">300,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">3</span><span class="spon-name">최원준</span></div><div class="spon-amt num">300,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">4</span><span class="spon-name">정경희</span></div><div class="spon-amt num">300,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">5</span><span class="spon-name">최표경</span></div><div class="spon-amt num">200,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">6</span><span class="spon-name">유선민</span></div><div class="spon-amt num">200,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">7</span><span class="spon-name">황문현</span></div><div class="spon-amt num">100,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">8</span><span class="spon-name">정현우고문님</span></div><div class="spon-amt num">300,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">9</span><span class="spon-name">성재원</span></div><div class="spon-amt num">499,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">10</span><span class="spon-name">한상현</span></div><div class="spon-amt num">299,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">11</span><span class="spon-name">함소영</span></div><div class="spon-amt num">200,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">12</span><span class="spon-name">정승원</span></div><div class="spon-amt num">100,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">13</span><span class="spon-name">김부성</span></div><div class="spon-amt num">100,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">14</span><span class="spon-name">박장욱</span></div><div class="spon-amt num">100,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">15</span><span class="spon-name">이경미</span></div><div class="spon-amt num">200,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">16</span><span class="spon-name">김연화</span></div><div class="spon-amt num">100,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">17</span><span class="spon-name">강성환</span></div><div class="spon-amt num">100,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">18</span><span class="spon-name">이종형</span></div><div class="spon-amt num">200,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">19</span><span class="spon-name">부산교통</span></div><div class="spon-amt num">200,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">20</span><span class="spon-name">이상구</span><span class="spon-note">고기찬조</span></div><div class="spon-amt num">290,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">21</span><span class="spon-name">최원준</span><span class="spon-note">회 찬조</span></div><div class="spon-amt num">200,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">22</span><span class="spon-name">배성일</span><span class="spon-note">평생찬조</span></div><div class="spon-amt special">현수막</div></div>
+</div>
+<!-- 4-3 김장봉사 찬조 -->
+<div class="sub-head">
+<h3 class="sub-title">김장봉사 찬조</h3>
+<span class="sub-meta num">13건 · 합계 4,700,000원</span>
+</div>
+<div class="spon-grid">
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">1</span><span class="spon-name">강명찬고문님</span></div><div class="spon-amt num">3,000,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">2</span><span class="spon-name">김동호단장님</span></div><div class="spon-amt num">300,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">3</span><span class="spon-name">최원준</span></div><div class="spon-amt num">300,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">4</span><span class="spon-name">정현우고문님</span></div><div class="spon-amt num">300,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">5</span><span class="spon-name">정경희</span></div><div class="spon-amt num">100,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">6</span><span class="spon-name">강성환</span></div><div class="spon-amt num">100,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">7</span><span class="spon-name">최표경</span></div><div class="spon-amt num">100,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">8</span><span class="spon-name">유선민</span></div><div class="spon-amt num">100,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">9</span><span class="spon-name">함소영</span></div><div class="spon-amt num">100,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">10</span><span class="spon-name">김부성</span></div><div class="spon-amt num">100,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">11</span><span class="spon-name">정승원</span></div><div class="spon-amt num">100,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">12</span><span class="spon-name">이종형</span></div><div class="spon-amt num">100,000원</div></div>
+<div class="spon-item"><div class="spon-who"><span class="spon-no num">13</span><span class="spon-name">이상구</span><span class="spon-note">수육/밥찬조</span></div><div class="spon-amt special">식사</div></div>
+</div>
+</div>
+</section>
 
-        <!-- 4-1 식사·상품권 찬조 -->
-        <div class="sub-head">
-          <h3 class="sub-title">식사·상품권 찬조</h3>
-          <span class="sub-meta num">4건 · 합계 2,143,000원</span>
-        </div>
-        <div class="spon-grid">
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">1</span><span class="spon-name">강명찬고문님</span><span class="spon-note">식사</span></div><div class="spon-amt num">1,300,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">2</span><span class="spon-name">김동호단장님</span><span class="spon-note">김장</span></div><div class="spon-amt num">500,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">3</span><span class="spon-name">최원준</span><span class="spon-note">식사</span></div><div class="spon-amt num">243,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">4</span><span class="spon-name">최표경</span><span class="spon-note">식사</span></div><div class="spon-amt num">100,000원</div></div>
-        </div>
-
-        <!-- 4-2 사천(글램핑)봉사 찬조 -->
-        <div class="sub-head">
-          <h3 class="sub-title">사천(글램핑)봉사 찬조</h3>
-          <span class="sub-meta num">22건 · 합계 4,898,000원</span>
-        </div>
-        <div class="spon-grid">
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">1</span><span class="spon-name">강명찬고문님</span></div><div class="spon-amt num">1,000,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">2</span><span class="spon-name">김동호단장님</span></div><div class="spon-amt num">300,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">3</span><span class="spon-name">최원준</span></div><div class="spon-amt num">300,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">4</span><span class="spon-name">정경희</span></div><div class="spon-amt num">300,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">5</span><span class="spon-name">최표경</span></div><div class="spon-amt num">200,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">6</span><span class="spon-name">유선민</span></div><div class="spon-amt num">200,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">7</span><span class="spon-name">황문현</span></div><div class="spon-amt num">100,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">8</span><span class="spon-name">정현우고문님</span></div><div class="spon-amt num">300,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">9</span><span class="spon-name">성재원</span></div><div class="spon-amt num">499,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">10</span><span class="spon-name">한상현</span></div><div class="spon-amt num">299,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">11</span><span class="spon-name">함소영</span></div><div class="spon-amt num">200,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">12</span><span class="spon-name">정승원</span></div><div class="spon-amt num">100,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">13</span><span class="spon-name">김부성</span></div><div class="spon-amt num">100,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">14</span><span class="spon-name">박장욱</span></div><div class="spon-amt num">100,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">15</span><span class="spon-name">이경미</span></div><div class="spon-amt num">200,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">16</span><span class="spon-name">김연화</span></div><div class="spon-amt num">100,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">17</span><span class="spon-name">강성환</span></div><div class="spon-amt num">100,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">18</span><span class="spon-name">이종형</span></div><div class="spon-amt num">200,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">19</span><span class="spon-name">부산교통</span></div><div class="spon-amt num">200,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">20</span><span class="spon-name">이상구</span><span class="spon-note">고기찬조</span></div><div class="spon-amt num">290,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">21</span><span class="spon-name">최원준</span><span class="spon-note">회 찬조</span></div><div class="spon-amt num">200,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">22</span><span class="spon-name">배성일</span><span class="spon-note">평생찬조</span></div><div class="spon-amt special">현수막</div></div>
-        </div>
-
-        <!-- 4-3 김장봉사 찬조 -->
-        <div class="sub-head">
-          <h3 class="sub-title">김장봉사 찬조</h3>
-          <span class="sub-meta num">13건 · 합계 4,700,000원</span>
-        </div>
-        <div class="spon-grid">
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">1</span><span class="spon-name">강명찬고문님</span></div><div class="spon-amt num">3,000,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">2</span><span class="spon-name">김동호단장님</span></div><div class="spon-amt num">300,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">3</span><span class="spon-name">최원준</span></div><div class="spon-amt num">300,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">4</span><span class="spon-name">정현우고문님</span></div><div class="spon-amt num">300,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">5</span><span class="spon-name">정경희</span></div><div class="spon-amt num">100,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">6</span><span class="spon-name">강성환</span></div><div class="spon-amt num">100,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">7</span><span class="spon-name">최표경</span></div><div class="spon-amt num">100,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">8</span><span class="spon-name">유선민</span></div><div class="spon-amt num">100,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">9</span><span class="spon-name">함소영</span></div><div class="spon-amt num">100,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">10</span><span class="spon-name">김부성</span></div><div class="spon-amt num">100,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">11</span><span class="spon-name">정승원</span></div><div class="spon-amt num">100,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">12</span><span class="spon-name">이종형</span></div><div class="spon-amt num">100,000원</div></div>
-          <div class="spon-item"><div class="spon-who"><span class="spon-no num">13</span><span class="spon-name">이상구</span><span class="spon-note">수육/밥찬조</span></div><div class="spon-amt special">식사</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05. 2027년 운영 및 활동 방향 -->
-    <section id="sec-plan" class="section">
-      <div class="container">
-        <div class="sec-head">
-          <span class="sec-index">SECTION 05</span>
-          <h2 class="sec-title">2027년 운영 및 활동 방향</h2>
-          <p class="sec-sub">2027년 한울 봉사단의 원활한 운영과 지속적인 봉사활동을 위한 주요 안건입니다.</p>
-        </div>
-
-        <div class="agenda-list">
-          <div class="agenda-item">
-            <div class="agenda-num num">01</div>
-            <div>
-              <h3 class="agenda-title">회계 운영</h3>
-              <ul class="agenda-bullets">
-                <li>카카오뱅크 통장 회원 전체 열람 가능하도록 운영</li>
-                <li class="sub-note">회비 및 후원금(찬조) 입출금 내역 투명하게 공개</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="agenda-item">
-            <div class="agenda-num num">02</div>
-            <div>
-              <h3 class="agenda-title">연회비 인상</h3>
-              <ul class="agenda-bullets">
-                <li>기존 연회비 : 30만원 → 변경 연회비 : 35만원 (인상금액 5만원)</li>
-              </ul>
-              <div class="fee-compare num">
-                <span class="fee-old">기존 30만원</span>
-                <span class="fee-arrow">→</span>
-                <span class="fee-new">변경 35만원</span>
-                <span class="fee-diff">+5만원 인상</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="agenda-item">
-            <div class="agenda-num num">03</div>
-            <div>
-              <h3 class="agenda-title">신규회원 영입</h3>
-              <ul class="agenda-bullets">
-                <li>기존 회원 추천을 원칙으로 한다.</li>
-                <li>신규 회원 추천인은 한울 봉사단의 설립 취지, 목적, 주요활동을 충분히 설명한다.</li>
-                <li>봉사의지와 책임감이 있는 사람을 추천한다.</li>
-                <li>기존 회원중 반대 의견이 한명이라도 있을 경우 입회를 불가한다.</li>
-                <li class="sub-note">단, 반대 사유는 명확하고 합당하여야 한다.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="agenda-item">
-            <div class="agenda-num num">04</div>
-            <div>
-              <h3 class="agenda-title">운영진 임기 및 목적</h3>
-              <ul class="agenda-bullets">
-                <li>단장, 부단장, 총무, 재무등 운영진 임기 2년</li>
-                <li>임기 기준을 명확히 하여 책임감 있는 운영 추진</li>
-                <li>회원간의 소통과 화합에 힘쓴다.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="section" id="sec-plan">
+<div class="container">
+<div class="sec-head">
+<span class="sec-index">SECTION 05</span>
+<h2 class="sec-title">2027년 <span class="hl">운영 및 활동 방향</span></h2>
+<p class="sec-sub">2027년 한울 봉사단의 원활한 운영과 지속적인 봉사활동을 위한 주요 안건입니다.</p>
+</div>
+<div class="agenda-list">
+<div class="agenda-item">
+<div class="agenda-num num">01</div>
+<div>
+<h3 class="agenda-title">회계 운영</h3>
+<ul class="agenda-bullets">
+<li>카카오뱅크 통장 회원 전체 열람 가능하도록 운영</li>
+<li class="sub-note">회비 및 후원금(찬조) 입출금 내역 투명하게 공개</li>
+</ul>
+</div>
+</div>
+<div class="agenda-item">
+<div class="agenda-num num">02</div>
+<div>
+<h3 class="agenda-title">연회비 인상</h3>
+<ul class="agenda-bullets">
+<li>기존 연회비 : 30만원 → 변경 연회비 : 35만원 (인상금액 5만원)</li>
+</ul>
+<div class="fee-compare num">
+<span class="fee-old">기존 30만원</span>
+<span class="fee-arrow">→</span>
+<span class="fee-new">변경 35만원</span>
+<span class="fee-diff">+5만원 인상</span>
+</div>
+</div>
+</div>
+<div class="agenda-item">
+<div class="agenda-num num">03</div>
+<div>
+<h3 class="agenda-title">신규회원 영입</h3>
+<ul class="agenda-bullets">
+<li>기존 회원 추천을 원칙으로 한다.</li>
+<li>신규 회원 추천인은 한울 봉사단의 설립 취지, 목적, 주요활동을 충분히 설명한다.</li>
+<li>봉사의지와 책임감이 있는 사람을 추천한다.</li>
+<li>기존 회원중 반대 의견이 한명이라도 있을 경우 입회를 불가한다.</li>
+<li class="sub-note">단, 반대 사유는 명확하고 합당하여야 한다.</li>
+</ul>
+</div>
+</div>
+<div class="agenda-item">
+<div class="agenda-num num">04</div>
+<div>
+<h3 class="agenda-title">운영진 임기 및 목적</h3>
+<ul class="agenda-bullets">
+<li>단장, 부단장, 총무, 재무등 운영진 임기 2년</li>
+<li>임기 기준을 명확히 하여 책임감 있는 운영 추진</li>
+<li>회원간의 소통과 화합에 힘쓴다.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
   </main>
 
   <footer class="footer">
-    <div class="container">
-      <strong>한울봉사단</strong> (since 2018 · 회원 34명) · 2026년 결산 및 2027년 운영 방향
+    <div class="container footer-in">
+      <div><strong>한울봉사단</strong> (since 2018 · 회원 34명)</div>
+      <div>2026년 결산 및 2027년 운영 방향</div>
     </div>
   </footer>
 </div>
@@ -1689,7 +770,7 @@
 
   function updateActiveNav() {
     let current = "";
-    const scrollY = window.scrollY + 90;
+    const scrollY = window.scrollY + 120;
     sections.forEach((sec) => {
       if (scrollY >= sec.offsetTop) {
         current = sec.getAttribute("id");
@@ -1701,6 +782,7 @@
   }
 
   window.addEventListener("scroll", updateActiveNav, { passive: true });
+  updateActiveNav();
 
   // Motion graph & count-up animation when SECTION 03 charts enter center viewport
   const finCharts = document.getElementById("finCharts");
