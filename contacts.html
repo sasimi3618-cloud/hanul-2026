@@ -240,13 +240,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border: 1px solid transparent;
       border-radius: 999px;
       background: var(--surface);
       color: var(--ink-sub);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
@@ -254,12 +254,34 @@
     }
     .act-btn:hover { background: #e8eef7; color: var(--ink); }
     .act-btn.act-call {
-      padding: 6px 13px;
+      padding: 6px 11px;
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
       font-weight: 800;
     }
+    .act-btn.act-save {
+      background: var(--light);
+      border-color: #bfd7ff;
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .act-btn.act-save:hover { background: #dce9ff; }
+    .btn-save-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 13px;
+      border: 1px solid #bfd7ff;
+      border-radius: 999px;
+      background: var(--light);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-save-all:hover { background: #dce9ff; }
     .act-btn.act-call:hover { background: var(--primary-dark); color: #fff; }
     .act-btn.act-copy.is-copied {
       background: #ecfdf5;
@@ -330,8 +352,8 @@
   <main class="dir-section">
     <div class="container">
       <div class="dir-meta-bar">
-        <span>표시 중 <strong id="countLabel">35명</strong></span>
-        <span>노란 카드: 신규회원</span>
+        <span>표시 중 <strong id="countLabel">35명</strong> · 노란 카드: 신규회원</span>
+        <button id="saveAllBtn" class="btn-save-all" type="button">전체 35명 연락처 저장</button>
       </div>
       <div id="memberGrid" class="dir-grid"></div>
       <div id="emptyState" class="dir-empty">검색 결과가 없습니다.</div>
@@ -431,6 +453,7 @@
             <span class="member-phone num">${m.phone}</span>
             <div class="member-actions">
               <a class="act-btn act-call" href="tel:${tel}">전화</a>
+              <button class="act-btn act-save" type="button" data-save="${m.no}">저장</button>
               <a class="act-btn" href="sms:${tel}">문자</a>
               <button class="act-btn act-copy" type="button" data-copy="${tel}">복사</button>
             </div>
@@ -440,7 +463,40 @@
     }).join("");
   }
 
+  function makeVCard(m) {
+    const tel = m.phone.replace(/\./g, "-");
+    return [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      `N:;${m.name};;;`,
+      `FN:${m.name} (한울봉사단)`,
+      `ORG:${m.org}`,
+      `TEL;TYPE=CELL:${tel}`,
+      `NOTE:한울봉사단 회원${m.role ? " · " + m.role : ""}`,
+      "END:VCARD"
+    ].join("\r\n");
+  }
+
+  function downloadVCard(content, filename) {
+    const blob = new Blob([content], { type: "text/vcard;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   grid.addEventListener("click", (e) => {
+    const saveBtn = e.target.closest("[data-save]");
+    if (saveBtn) {
+      const no = Number(saveBtn.dataset.save);
+      const m = MEMBERS.find((x) => x.no === no);
+      if (m) downloadVCard(makeVCard(m), `${m.name}_${m.org}.vcf`);
+      return;
+    }
     const btn = e.target.closest("[data-copy]");
     if (!btn) return;
     const val = btn.dataset.copy;
@@ -452,6 +508,11 @@
         btn.classList.remove("is-copied");
       }, 1400);
     });
+  });
+
+  document.getElementById("saveAllBtn").addEventListener("click", () => {
+    const allVcf = MEMBERS.map(makeVCard).join("\r\n");
+    downloadVCard(allVcf, "한울봉사단_회원연락처_35명.vcf");
   });
 
   searchInput.addEventListener("input", () => {
