@@ -70,8 +70,9 @@
     <div class="container">
       <div class="photo-cards">
         <article class="photo-card">
-          <div class="photo-media">
+          <div class="photo-media" role="button" tabindex="0" data-gallery="home" aria-label="주거환경 개선 현장 사진 9장 보기">
             <img class="photo-bg" src="assets/act-home.jpg" alt="한울봉사단 주거환경 개선 단체사진" loading="lazy" />
+            <span class="photo-count-badge">사진 9장</span>
           </div>
           <div class="photo-content">
             <h3 class="photo-title">주거환경 개선</h3>
@@ -81,14 +82,15 @@
                 <li>중문·냉장고 지원</li>
                 <li>2,090,000원</li>
               </ul>
-              <a class="photo-btn" href="#sec-activities">봉사활동 보기</a>
+              <button type="button" class="photo-btn" data-gallery="home">현장 사진 보기 (9장)</button>
             </div>
           </div>
         </article>
 
         <article class="photo-card">
-          <div class="photo-media">
+          <div class="photo-media" role="button" tabindex="0" data-gallery="outing" aria-label="한울과 아이들 현장 사진 7장 보기">
             <img class="photo-bg" src="assets/act-outing.jpg" alt="한울과 아이들 사천 글램핑 단체사진" loading="lazy" />
+            <span class="photo-count-badge">사진 7장</span>
           </div>
           <div class="photo-content">
             <h3 class="photo-title">한울과 아이들</h3>
@@ -98,14 +100,15 @@
                 <li>아이들과 1박 야유회</li>
                 <li>6,508,110원</li>
               </ul>
-              <a class="photo-btn" href="#sec-activities">봉사활동 보기</a>
+              <button type="button" class="photo-btn" data-gallery="outing">현장 사진 보기 (7장)</button>
             </div>
           </div>
         </article>
 
         <article class="photo-card">
-          <div class="photo-media">
+          <div class="photo-media" role="button" tabindex="0" data-gallery="river" aria-label="남강 수변 정화 현장 사진 7장 보기">
             <img class="photo-bg" src="assets/act-river.jpg" alt="남강 수변 정화활동 현수막 단체사진" loading="lazy" />
+            <span class="photo-count-badge">사진 7장</span>
           </div>
           <div class="photo-content">
             <h3 class="photo-title">남강 수변 정화</h3>
@@ -115,7 +118,7 @@
                 <li>특전사 환경관리협회와 합동</li>
                 <li>수변·수중 정화활동</li>
               </ul>
-              <a class="photo-btn" href="#sec-activities">봉사활동 보기</a>
+              <button type="button" class="photo-btn" data-gallery="river">현장 사진 보기 (7장)</button>
             </div>
           </div>
         </article>
@@ -832,6 +835,159 @@
   } else {
     runFinancialMotion();
   }
+</script>
+
+<div class="gallery-modal" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+  <div class="gallery-backdrop" id="galleryBackdrop"></div>
+  <div class="gallery-panel">
+    <div class="gallery-head">
+      <h3 class="gallery-head-title" id="galleryTitle">현장 사진</h3>
+      <div class="gallery-head-meta">
+        <span class="gallery-counter" id="galleryCounter">1 / 1</span>
+        <button type="button" class="gallery-close" id="galleryClose" aria-label="갤러리 닫기">×</button>
+      </div>
+    </div>
+    <div class="gallery-stage" id="galleryStage">
+      <button type="button" class="gallery-nav prev" id="galleryPrev" aria-label="이전 사진">‹</button>
+      <img class="gallery-main-img" id="galleryMainImg" src="" alt="" />
+      <button type="button" class="gallery-nav next" id="galleryNext" aria-label="다음 사진">›</button>
+    </div>
+    <div class="gallery-caption" id="galleryCaption"></div>
+    <div class="gallery-thumbs" id="galleryThumbs"></div>
+  </div>
+</div>
+
+<script>
+  const GALLERIES = {
+    home: {
+      title: "주거환경 개선 (2월 22일 이현동)",
+      items: [
+        { src: "assets/act-home.jpg", cap: "주거환경 개선 현수막 단체사진" },
+        { src: "assets/gallery/home-01.jpg", cap: "중문 설치 작업" },
+        { src: "assets/gallery/home-02.jpg", cap: "창가 정비 작업" },
+        { src: "assets/gallery/home-03.jpg", cap: "천장 도배 작업" },
+        { src: "assets/gallery/home-04.jpg", cap: "지원 물품 정리" },
+        { src: "assets/gallery/home-05.jpg", cap: "주방 정리정돈" },
+        { src: "assets/gallery/home-06.jpg", cap: "봉사 후 식사" },
+        { src: "assets/gallery/home-07.jpg", cap: "현장 작업 모습" },
+        { src: "assets/gallery/home-08.jpg", cap: "도배·정비 완료된 방" }
+      ]
+    },
+    outing: {
+      title: "한울과 아이들 (7월 4일~5일 사천 글램핑)",
+      items: [
+        { src: "assets/act-outing.jpg", cap: "온동네 다모아 글램핑 문화체험 단체사진" },
+        { src: "assets/gallery/outing-01.jpg", cap: "사천 하크베리빌 글램핑 전경" },
+        { src: "assets/gallery/outing-02.jpg", cap: "아이들과 함께 이동하는 모습" },
+        { src: "assets/gallery/outing-03.jpg", cap: "실내 레크리에이션" },
+        { src: "assets/gallery/outing-04.jpg", cap: "저녁 바비큐 준비" },
+        { src: "assets/gallery/outing-05.jpg", cap: "함께한 저녁 식사" },
+        { src: "assets/gallery/outing-06.jpg", cap: "실내 모임 현장" }
+      ]
+    },
+    river: {
+      title: "남강 수변 정화 (9월 20일)",
+      items: [
+        { src: "assets/act-river.jpg", cap: "남강 수변 정화활동 현수막 단체사진" },
+        { src: "assets/gallery/river-01.jpg", cap: "합동 정화활동 출발 행렬" },
+        { src: "assets/gallery/river-02.jpg", cap: "활동 후 단체 식사" },
+        { src: "assets/gallery/river-03.jpg", cap: "남강 수변 전경" },
+        { src: "assets/gallery/river-04.jpg", cap: "수변 정화활동 현장" },
+        { src: "assets/gallery/river-05.jpg", cap: "함께 걸으며 쓰레기 수거" },
+        { src: "assets/gallery/river-06.jpg", cap: "강변 정화 작업" }
+      ]
+    }
+  };
+
+  const modal = document.getElementById("galleryModal");
+  const titleEl = document.getElementById("galleryTitle");
+  const counterEl = document.getElementById("galleryCounter");
+  const mainImgEl = document.getElementById("galleryMainImg");
+  const captionEl = document.getElementById("galleryCaption");
+  const thumbsEl = document.getElementById("galleryThumbs");
+  const stageEl = document.getElementById("galleryStage");
+  let activeKey = null;
+  let activeIdx = 0;
+
+  function renderGallery() {
+    const g = GALLERIES[activeKey];
+    if (!g) return;
+    const item = g.items[activeIdx];
+    titleEl.textContent = g.title;
+    counterEl.textContent = (activeIdx + 1) + " / " + g.items.length;
+    mainImgEl.src = item.src;
+    mainImgEl.alt = item.cap;
+    captionEl.textContent = item.cap;
+    Array.from(thumbsEl.children).forEach((btn, i) => {
+      btn.classList.toggle("is-active", i === activeIdx);
+    });
+    const activeThumb = thumbsEl.children[activeIdx];
+    if (activeThumb) activeThumb.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  }
+
+  function openGallery(key, idx = 0) {
+    const g = GALLERIES[key];
+    if (!g) return;
+    activeKey = key;
+    activeIdx = idx;
+    thumbsEl.innerHTML = "";
+    g.items.forEach((item, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "gallery-thumb";
+      btn.setAttribute("aria-label", item.cap);
+      btn.innerHTML = '<img src="' + item.src + '" alt="" loading="lazy" />';
+      btn.addEventListener("click", () => { activeIdx = i; renderGallery(); });
+      thumbsEl.appendChild(btn);
+    });
+    renderGallery();
+    modal.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeGallery() {
+    modal.classList.remove("is-open");
+    document.body.style.overflow = "";
+    activeKey = null;
+  }
+
+  function stepGallery(delta) {
+    if (!activeKey) return;
+    const len = GALLERIES[activeKey].items.length;
+    activeIdx = (activeIdx + delta + len) % len;
+    renderGallery();
+  }
+
+  document.querySelectorAll("[data-gallery]").forEach((el) => {
+    el.addEventListener("click", () => openGallery(el.dataset.gallery, 0));
+    if (el.getAttribute("role") === "button") {
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openGallery(el.dataset.gallery, 0);
+        }
+      });
+    }
+  });
+
+  document.getElementById("galleryClose").addEventListener("click", closeGallery);
+  document.getElementById("galleryBackdrop").addEventListener("click", closeGallery);
+  document.getElementById("galleryPrev").addEventListener("click", () => stepGallery(-1));
+  document.getElementById("galleryNext").addEventListener("click", () => stepGallery(1));
+
+  document.addEventListener("keydown", (e) => {
+    if (!modal.classList.contains("is-open")) return;
+    if (e.key === "Escape") closeGallery();
+    else if (e.key === "ArrowLeft") stepGallery(-1);
+    else if (e.key === "ArrowRight") stepGallery(1);
+  });
+
+  let touchStartX = 0;
+  stageEl.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+  stageEl.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 40) stepGallery(dx < 0 ? 1 : -1);
+  }, { passive: true });
 </script>
 </body>
 </html>
