@@ -78,7 +78,7 @@ img { max-width: 100%; }
   background: #fff;
   box-shadow: 0 8px 22px rgba(23, 95, 232, 0.12);
 }
-.brand-pill img { display: block; height: 32px; width: auto; }
+.brand-pill img { display: block; height: 36px; width: auto; }
 .hero-kicker { font-size: 14px; font-weight: 800; letter-spacing: 0.12em; color: var(--primary); margin-bottom: 16px; }
 .hero-title {
   margin: 0 0 20px;
