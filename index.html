@@ -70,19 +70,37 @@
     <div class="container">
       <div class="photo-cards">
         <article class="photo-card">
-          <div class="photo-media" role="button" tabindex="0" data-gallery="home" aria-label="주거환경 개선 현장 사진 9장 보기">
-            <img class="photo-bg" src="assets/act-home.jpg" alt="한울봉사단 주거환경 개선 단체사진" loading="lazy" />
-            <span class="photo-count-badge">사진 9장</span>
+          <div class="photo-media" role="button" tabindex="0" data-gallery="home" aria-label="주거환경 개선 2월 현장 사진 8장 보기">
+            <img class="photo-bg" src="assets/gallery/home-07.jpg" alt="2월 22일 이현동 투룸도배 현장" loading="lazy" />
+            <span class="photo-count-badge">사진 8장</span>
           </div>
           <div class="photo-content">
-            <h3 class="photo-title">주거환경 개선</h3>
+            <h3 class="photo-title">주거환경 개선 (2월)</h3>
             <div>
               <ul class="photo-checks">
                 <li>2월 22일 이현동 투룸 도배</li>
                 <li>중문·냉장고 지원</li>
                 <li>2,090,000원</li>
               </ul>
-              <button type="button" class="photo-btn" data-gallery="home">현장 사진 보기 (9장)</button>
+              <button type="button" class="photo-btn" data-gallery="home">현장 사진 보기 (8장)</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="photo-card">
+          <div class="photo-media" role="button" tabindex="0" data-gallery="homeSep" aria-label="주거환경 개선 9월 현장 사진 보기">
+            <img class="photo-bg" src="assets/act-home.jpg" alt="9월 13일 이현동 숯골 주거환경개선 단체사진" loading="lazy" />
+            <span class="photo-count-badge">사진 1장</span>
+          </div>
+          <div class="photo-content">
+            <h3 class="photo-title">주거환경 개선 (9월)</h3>
+            <div>
+              <ul class="photo-checks">
+                <li>9월 13일 이현동 숯골</li>
+                <li>침대·커튼 지원</li>
+                <li>696,000원</li>
+              </ul>
+              <button type="button" class="photo-btn" data-gallery="homeSep">단체사진 보기 (1장)</button>
             </div>
           </div>
         </article>
@@ -888,17 +906,22 @@
 <script>
   const GALLERIES = {
     home: {
-      title: "주거환경 개선 (2월 22일 이현동)",
+      title: "주거환경 개선 (2월 22일 이현동 투룸도배)",
       items: [
-        { src: "assets/act-home.jpg", cap: "주거환경 개선 현수막 단체사진" },
+        { src: "assets/gallery/home-07.jpg", cap: "2월 22일 이현동 현장 정리·청소" },
         { src: "assets/gallery/home-01.jpg", cap: "중문 설치 작업" },
         { src: "assets/gallery/home-02.jpg", cap: "창가 정비 작업" },
         { src: "assets/gallery/home-03.jpg", cap: "천장 도배 작업" },
         { src: "assets/gallery/home-04.jpg", cap: "지원 물품 정리" },
         { src: "assets/gallery/home-05.jpg", cap: "주방 정리정돈" },
         { src: "assets/gallery/home-06.jpg", cap: "봉사 후 식사" },
-        { src: "assets/gallery/home-07.jpg", cap: "현장 작업 모습" },
         { src: "assets/gallery/home-08.jpg", cap: "도배·정비 완료된 방" }
+      ]
+    },
+    homeSep: {
+      title: "주거환경 개선 (9월 13일 이현동 침대·커튼 지원)",
+      items: [
+        { src: "assets/act-home.jpg", cap: "9월 13일 이현동 숯골 주거환경개선 단체사진" }
       ]
     },
     outing: {
