@@ -115,15 +115,16 @@
     .member-card {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding: 18px 20px;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px 22px 16px;
       border: 1px solid var(--line);
       border-radius: 18px;
       background: #fff;
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
     }
     .member-card.is-new {
-      background: #fffdf0;
+      background: #fffef5;
       border-color: #f3df8a;
     }
     .member-card.is-exec {
@@ -131,51 +132,50 @@
     }
     .member-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
     }
-    .member-id {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .member-identity {
       min-width: 0;
     }
     .member-no {
-      flex: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
-      background: var(--light);
-      color: var(--primary);
-      font-size: 13px;
+      display: inline-block;
+      margin-bottom: 4px;
+      font-size: 11.5px;
       font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
     }
-    .member-card.is-new .member-no {
-      background: #fef08a;
-      color: #854d0e;
-    }
+    .member-card.is-new .member-no { color: #a16207; }
     .member-name {
-      font-size: 19px;
+      display: block;
+      font-size: 24px;
+      line-height: 1.15;
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.045em;
       color: var(--ink);
+    }
+    .member-org {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-sub);
     }
     .member-badges {
       display: flex;
       gap: 5px;
       flex-wrap: wrap;
       justify-content: flex-end;
+      padding-top: 2px;
     }
     .badge-role {
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 12px;
+      background: var(--light);
+      border: 1px solid #bfd7ff;
+      color: var(--primary);
+      font-size: 11.5px;
       font-weight: 800;
     }
     .badge-new {
@@ -183,53 +183,59 @@
       border-radius: 999px;
       background: #fef08a;
       color: #854d0e;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
-    }
-    .member-org {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--ink-sub);
     }
     .member-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid #eef2f7;
+    }
+    .member-card.is-new .member-foot {
+      background: #fef9c3;
+      border-color: #f3e49c;
     }
     .member-phone {
-      font-size: 16.5px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+      color: #334155;
     }
     .member-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
     .act-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 7px 12px;
-      border: 1px solid var(--line);
+      padding: 6px 11px;
+      border: 1px solid transparent;
       border-radius: 999px;
-      background: #fff;
-      color: var(--ink);
+      background: transparent;
+      color: var(--ink-sub);
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 12.5px;
+      font-weight: 700;
       text-decoration: none;
       cursor: pointer;
     }
+    .act-btn:hover { background: #e8eef7; color: var(--ink); }
     .act-btn.act-call {
+      padding: 6px 13px;
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
+      font-weight: 800;
     }
+    .act-btn.act-call:hover { background: var(--primary-dark); color: #fff; }
     .act-btn.act-copy.is-copied {
       background: #ecfdf5;
       border-color: #86efac;
@@ -385,16 +391,16 @@
       return `
         <article class="${cls.join(" ")}">
           <div class="member-head">
-            <div class="member-id">
-              <span class="member-no num">${m.no}</span>
+            <div class="member-identity">
+              <span class="member-no num">NO.${String(m.no).padStart(2, "0")}</span>
               <span class="member-name">${m.name}</span>
+              <div class="member-org">${m.org}</div>
             </div>
             <div class="member-badges">
               ${m.role ? `<span class="badge-role">${m.role}</span>` : ""}
               ${m.isNew ? `<span class="badge-new">신규회원</span>` : ""}
             </div>
           </div>
-          <div class="member-org">${m.org}</div>
           <div class="member-foot">
             <span class="member-phone num">${m.phone}</span>
             <div class="member-actions">
