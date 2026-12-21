@@ -1017,5 +1017,53 @@
     if (Math.abs(dx) > 40) stepGallery(dx < 0 ? 1 : -1);
   }, { passive: true });
 </script>
+
+<audio id="bgmAudio" src="assets/bgm-hanul.mp3" loop preload="auto"></audio>
+<button id="bgmToggle" class="bgm-fab" type="button" aria-label="배경음악 켜기/끄기" aria-pressed="false">
+  <span class="bgm-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="bgm-label">배경음악 켜기</span>
+</button>
+<script>
+(() => {
+  const audio = document.getElementById("bgmAudio");
+  const btn = document.getElementById("bgmToggle");
+  const label = btn.querySelector(".bgm-label");
+  audio.volume = 0.45;
+  let userPaused = false;
+
+  function syncUI() {
+    const playing = !audio.paused;
+    btn.classList.toggle("is-playing", playing);
+    btn.setAttribute("aria-pressed", String(playing));
+    label.textContent = playing ? "배경음악 재생 중" : "배경음악 켜기";
+  }
+
+  function tryPlay() {
+    if (userPaused || !audio.paused) return;
+    audio.play().then(syncUI).catch(syncUI);
+  }
+
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (audio.paused) {
+      userPaused = false;
+      audio.play().then(syncUI).catch(syncUI);
+    } else {
+      userPaused = true;
+      audio.pause();
+      syncUI();
+    }
+  });
+
+  // Try autoplay on load; if blocked by browser policy, start on first tap
+  tryPlay();
+  const unlock = (e) => {
+    if (btn.contains(e.target)) return;
+    if (!userPaused && audio.paused) tryPlay();
+    document.removeEventListener("pointerdown", unlock);
+  };
+  document.addEventListener("pointerdown", unlock, { passive: true });
+})();
+</script>
 </body>
 </html>
