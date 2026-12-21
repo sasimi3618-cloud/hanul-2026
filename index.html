@@ -1077,71 +1077,13 @@
   }, { passive: true });
 </script>
 
-<style>
-  .yt-mini-card {
-    position: fixed;
-    right: 18px;
-    bottom: 72px;
-    width: 248px;
-    background: #ffffff;
-    border: 1px solid #d7e3f7;
-    border-radius: 16px;
-    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
-    overflow: hidden;
-    z-index: 95;
-    transition: opacity .2s ease, transform .2s ease;
-  }
-  .yt-mini-card.is-hidden {
-    left: -9999px;
-    right: auto;
-    pointer-events: none;
-  }
-  .yt-mini-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 12px;
-    background: #f5f9ff;
-    border-bottom: 1px solid #e6eefb;
-    font-size: 12px;
-    font-weight: 700;
-    color: #0f172a;
-  }
-  .yt-mini-close {
-    border: 0;
-    background: transparent;
-    color: #175fe8;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    padding: 2px 4px;
-  }
-  .yt-mini-frame {
-    width: 248px;
-    height: 140px;
-    background: #0f172a;
-  }
-  .yt-mini-frame iframe {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-</style>
-<div id="ytBgmWrap" class="yt-mini-card is-hidden" aria-label="UN 파도 미니 플레이어">
-  <div class="yt-mini-head">
-    <span>🎵 UN · 파도</span>
-    <button id="ytMiniHide" class="yt-mini-close" type="button">접기</button>
-  </div>
-  <div class="yt-mini-frame"><div id="ytBgmPlayer"></div></div>
-</div>
+<div id="ytBgmWrap" aria-hidden="true" style="position:fixed;left:-9999px;bottom:0;width:200px;height:200px;pointer-events:none;overflow:hidden;"><div id="ytBgmPlayer"></div></div>
 <button id="bgmToggle" class="bgm-fab" type="button" aria-label="UN - 파도 배경음악 켜기/끄기" aria-pressed="false">
   <span class="bgm-bars" aria-hidden="true"><i></i><i></i><i></i></span>
   <span class="bgm-label">UN - 파도 켜기</span>
 </button>
 <script>
 (() => {
-  const wrap = document.getElementById("ytBgmWrap");
-  const hideBtn = document.getElementById("ytMiniHide");
   const btn = document.getElementById("bgmToggle");
   const label = btn.querySelector(".bgm-label");
   let ytPlayer = null;
@@ -1156,19 +1098,14 @@
     label.textContent = playing ? "UN - 파도 재생 중" : "UN - 파도 켜기";
   }
 
-  hideBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    wrap.classList.add("is-hidden");
-  });
-
   window.onYouTubeIframeAPIReady = () => {
     ytPlayer = new YT.Player("ytBgmPlayer", {
-      width: "248",
-      height: "140",
+      width: "200",
+      height: "200",
       videoId: "QOnlj2HnxhY",
       playerVars: {
         autoplay: 0,
-        controls: 1,
+        controls: 0,
         loop: 1,
         playlist: "QOnlj2HnxhY",
         playsinline: 1,
@@ -1189,6 +1126,8 @@
             syncUI(true);
           } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
             syncUI(false);
+          } else if (e.data === YT.PlayerState.BUFFERING && pendingPlay) {
+            label.textContent = "불러오는 중...";
           }
         }
       }
@@ -1202,16 +1141,16 @@
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
     if (!ytReady || !ytPlayer) {
-      pendingPlay = true;
-      wrap.classList.remove("is-hidden");
-      label.textContent = "플레이어 열림";
+      pendingPlay = !pendingPlay;
+      label.textContent = pendingPlay ? "불러오는 중..." : "UN - 파도 켜기";
       return;
     }
     if (isPlaying) {
       ytPlayer.pauseVideo();
       syncUI(false);
     } else {
-      wrap.classList.remove("is-hidden");
+      pendingPlay = true;
+      label.textContent = "불러오는 중...";
       ytPlayer.playVideo();
     }
   });
