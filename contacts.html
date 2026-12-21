@@ -148,17 +148,21 @@
       color: var(--ink-muted);
     }
     .member-card.is-new .member-no { color: #a16207; }
+    .member-name-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+    }
     .member-name {
-      display: block;
-      font-size: 24px;
+      font-size: 28px;
       line-height: 1.15;
       font-weight: 800;
       letter-spacing: -0.045em;
       color: var(--ink);
     }
     .member-org {
-      margin-top: 4px;
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 600;
       color: var(--ink-sub);
     }
@@ -331,7 +335,7 @@
     { no: 5, name: "김연화", org: "새마을금고", phone: "010.4561.8774" },
     { no: 6, name: "강성환", org: "플레이모빌리티", phone: "010.9371.2332" },
     { no: 7, name: "박신호", org: "AT디자인", phone: "010.3846.2453" },
-    { no: 8, name: "배성일", org: "단디 기획", phone: "010.5196.3179" },
+    { no: 8, name: "배성일", org: "단디기획", phone: "010.5196.3179" },
     { no: 9, name: "박장욱", org: "한국 팜비오", phone: "010.9909.7888" },
     { no: 10, name: "성재원", org: "곤양제일의원", phone: "010.9878.1985" },
     { no: 11, name: "이경미", org: "인카금융서비스", phone: "010.4659.5264" },
@@ -393,8 +397,10 @@
           <div class="member-head">
             <div class="member-identity">
               <span class="member-no num">NO.${String(m.no).padStart(2, "0")}</span>
-              <span class="member-name">${m.name}</span>
-              <div class="member-org">${m.org}</div>
+              <div class="member-name-row">
+                <span class="member-name">${m.name}</span>
+                <span class="member-org">${m.org}</span>
+              </div>
             </div>
             <div class="member-badges">
               ${m.role ? `<span class="badge-role">${m.role}</span>` : ""}
