@@ -367,5 +367,6 @@ img { max-width: 100%; }
 }
 @media (max-width: 520px) {
   .pillar-grid { grid-template-columns: 1fr; }
-  .hero-kpi-grid { grid-template-columns: 1fr; }
+  .hero-kpi { padding: 16px 16px 15px; }
+  .hero-kpi-val { font-size: 21px; }
 }
