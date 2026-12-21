@@ -446,6 +446,7 @@
 
   let activeFilter = "all";
   let query = "";
+  const EXEC_ORDER = { "2026 단장": 1, "2026 부단장": 2, "2026 총무": 3, "2026 재무": 4 };
 
   function render() {
     const q = query.trim().toLowerCase().replace(/[\s.-]/g, "");
@@ -456,6 +457,9 @@
       const hay = (m.name + m.org + m.phone + (m.role || "")).toLowerCase().replace(/[\s.-]/g, "");
       return hay.includes(q);
     });
+    if (activeFilter === "exec") {
+      list.sort((a, b) => (EXEC_ORDER[a.role] || 99) - (EXEC_ORDER[b.role] || 99));
+    }
 
     countLabel.textContent = `${list.length}명`;
     empty.style.display = list.length ? "none" : "block";
