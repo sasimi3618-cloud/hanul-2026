@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>한울봉사단 | 회원 연락처 명단</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="assets/style-v2.css" />
+  <style>
+    .contacts-hero { padding: 36px 0 38px; }
+    .contacts-hero .brand-pill { margin-bottom: 16px; }
+    .contacts-hero .hero-title { font-size: clamp(32px, 5.4vw, 56px); margin-bottom: 12px; }
+    .contacts-hero .hero-desc { margin-bottom: 0; }
+
+    .dir-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 0;
+    }
+    .dir-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dir-search-wrap {
+      position: relative;
+      flex: 1 1 260px;
+      max-width: 420px;
+    }
+    .dir-search {
+      width: 100%;
+      padding: 11px 38px 11px 16px;
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .dir-search:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+    .dir-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--ink-sub);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .dir-clear.is-visible { display: inline-flex; }
+
+    .dir-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .dir-chip {
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--light);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .dir-chip.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .dir-section { padding: 34px 0 64px; }
+    .dir-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+    .dir-meta-bar strong { color: var(--primary); }
+
+    .dir-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .member-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+    }
+    .member-card.is-new {
+      background: #fffdf0;
+      border-color: #f3df8a;
+    }
+    .member-card.is-exec {
+      border-color: #bfd7ff;
+    }
+    .member-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .member-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .member-no {
+      flex: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--light);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .member-card.is-new .member-no {
+      background: #fef08a;
+      color: #854d0e;
+    }
+    .member-name {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .member-badges {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .badge-role {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .badge-new {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fef08a;
+      color: #854d0e;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .member-org {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink-sub);
+    }
+    .member-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .member-phone {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .member-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .act-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .act-btn.act-call {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .act-btn.act-copy.is-copied {
+      background: #ecfdf5;
+      border-color: #86efac;
+      color: #15803d;
+    }
+
+    .dir-empty {
+      display: none;
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 16px;
+      font-weight: 700;
+      border: 1px dashed var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+
+    @media (max-width: 760px) {
+      .dir-grid { grid-template-columns: 1fr; }
+      .member-card { padding: 16px; }
+      .member-foot { flex-wrap: wrap; }
+      .dir-search-wrap { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-strip">
+    <div class="top-strip-in">
+      <div class="ts-left"><strong>한울봉사단</strong> · since 2018 · 회원 연락처</div>
+      <div class="ts-right">총 35명</div>
+    </div>
+  </div>
+
+  <header class="hero contacts-hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="brand-pill">
+          <img src="assets/hanul-logo.png" alt="한울봉사단 since 2018" />
+        </div>
+        <div class="hero-kicker">HANUL VOLUNTEER · MEMBER DIRECTORY</div>
+        <h1 class="hero-title">
+          <span class="hero-line-dark">한울봉사단</span>
+          <span class="hero-line-blue">회원 연락처 명단</span>
+        </h1>
+        <p class="hero-desc">이름이나 업체명, 번호로 바로 찾고 터치 한 번으로 전화·문자·복사가 가능합니다.</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="dir-toolbar">
+    <div class="container">
+      <div class="dir-controls">
+        <div class="dir-search-wrap">
+          <input id="searchInput" class="dir-search" type="search" placeholder="이름, 업체명, 번호 뒷자리 검색..." aria-label="회원 검색" />
+          <button id="clearSearch" class="dir-clear" type="button" aria-label="검색어 지우기">×</button>
+        </div>
+        <div class="dir-filters" role="tablist" aria-label="회원 분류">
+          <button class="dir-chip is-active" type="button" data-filter="all">전체 (35)</button>
+          <button class="dir-chip" type="button" data-filter="exec">2026 임원진 (4)</button>
+          <button class="dir-chip" type="button" data-filter="new">신규회원 (3)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="dir-section">
+    <div class="container">
+      <div class="dir-meta-bar">
+        <span>표시 중 <strong id="countLabel">35명</strong></span>
+        <span>노란 카드: 신규회원</span>
+      </div>
+      <div id="memberGrid" class="dir-grid"></div>
+      <div id="emptyState" class="dir-empty">검색 결과가 없습니다.</div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-in">
+      <div><strong>한울봉사단</strong> · 회원 연락처 명단</div>
+      <div><a href="index.html" style="color:var(--primary);font-weight:700;text-decoration:none;">2026 결산 · 2027 방향 보기 ↗</a></div>
+    </div>
+  </footer>
+
+<script>
+(() => {
+  const MEMBERS = [
+    { no: 1, name: "강명찬", org: "도담건설", phone: "010.7475.0777" },
+    { no: 2, name: "강애란", org: "(주)파워전력", phone: "010.8131.2622" },
+    { no: 3, name: "김동호", org: "프리랜서", phone: "010.2273.1536", role: "2026 단장" },
+    { no: 4, name: "김동훈", org: "망경약국", phone: "010.2592.4245" },
+    { no: 5, name: "김연화", org: "새마을금고", phone: "010.4561.8774" },
+    { no: 6, name: "강성환", org: "플레이모빌리티", phone: "010.9371.2332" },
+    { no: 7, name: "박신호", org: "AT디자인", phone: "010.3846.2453" },
+    { no: 8, name: "배성일", org: "단디 기획", phone: "010.5196.3179" },
+    { no: 9, name: "박장욱", org: "한국 팜비오", phone: "010.9909.7888" },
+    { no: 10, name: "성재원", org: "곤양제일의원", phone: "010.9878.1985" },
+    { no: 11, name: "이경미", org: "인카금융서비스", phone: "010.4659.5264" },
+    { no: 12, name: "이상구", org: "꽃백정", phone: "010.3854.1133" },
+    { no: 13, name: "이익태", org: "근우약품", phone: "010.3266.3018" },
+    { no: 14, name: "이종형", org: "(주)지케이우드", phone: "010.4002.1230" },
+    { no: 15, name: "임지영", org: "프리랜서", phone: "010.6569.6776" },
+    { no: 16, name: "유선민", org: "서바식당", phone: "010.4951.3031" },
+    { no: 17, name: "정경희", org: "와바LIVE", phone: "010.4699.9112", role: "2026 총무" },
+    { no: 18, name: "정승원", org: "나름씽크", phone: "010.8393.9209" },
+    { no: 19, name: "정상민", org: "실내건축 도원", phone: "010.8668.0365" },
+    { no: 20, name: "정현우", org: "현우건설", phone: "010.3533.2224" },
+    { no: 21, name: "조재민", org: "봉원설비누수", phone: "010.4664.3917" },
+    { no: 22, name: "조준영", org: "하동발전소", phone: "010.9323.2326" },
+    { no: 23, name: "조호열", org: "부산교통", phone: "010.7939.3378", role: "2026 재무" },
+    { no: 24, name: "전지현", org: "경남은행", phone: "010.4584.1176" },
+    { no: 25, name: "최원준", org: "법무법인 율앤", phone: "010.4414.4241", role: "2026 부단장" },
+    { no: 26, name: "최치영", org: "인생땅콩빵/천씨씨", phone: "010.2588.1639" },
+    { no: 27, name: "최표경", org: "THE커피", phone: "010.4133.5121" },
+    { no: 28, name: "허현도", org: "고성밝은안과의원", phone: "010.2723.1495" },
+    { no: 29, name: "한상현", org: "사천한상현신경과의원", phone: "010.3862.8089" },
+    { no: 30, name: "함소영", org: "프리랜서", phone: "010.7761.0503" },
+    { no: 31, name: "황문현", org: "동방테크", phone: "010.3552.6618" },
+    { no: 32, name: "정은경", org: "폰앤폰휴대폰", phone: "010.5130.8404" },
+    { no: 33, name: "김부성", org: "비즈", phone: "010.8453.5387", isNew: true },
+    { no: 34, name: "김예경", org: "프리랜스", phone: "010.8505.6525", isNew: true },
+    { no: 35, name: "주광훈", org: "여행이야기(하나투어)", phone: "010.9663.2544", isNew: true }
+  ];
+
+  const grid = document.getElementById("memberGrid");
+  const empty = document.getElementById("emptyState");
+  const countLabel = document.getElementById("countLabel");
+  const searchInput = document.getElementById("searchInput");
+  const clearBtn = document.getElementById("clearSearch");
+  const filterBtns = document.querySelectorAll(".dir-chip");
+
+  let activeFilter = "all";
+  let query = "";
+
+  function render() {
+    const q = query.trim().toLowerCase().replace(/[\s.-]/g, "");
+    const list = MEMBERS.filter((m) => {
+      if (activeFilter === "new" && !m.isNew) return false;
+      if (activeFilter === "exec" && !m.role) return false;
+      if (!q) return true;
+      const hay = (m.name + m.org + m.phone + (m.role || "")).toLowerCase().replace(/[\s.-]/g, "");
+      return hay.includes(q);
+    });
+
+    countLabel.textContent = `${list.length}명`;
+    empty.style.display = list.length ? "none" : "block";
+    grid.innerHTML = list.map((m) => {
+      const tel = m.phone.replace(/\./g, "-");
+      const cls = ["member-card"];
+      if (m.isNew) cls.push("is-new");
+      if (m.role) cls.push("is-exec");
+      return `
+        <article class="${cls.join(" ")}">
+          <div class="member-head">
+            <div class="member-id">
+              <span class="member-no num">${m.no}</span>
+              <span class="member-name">${m.name}</span>
+            </div>
+            <div class="member-badges">
+              ${m.role ? `<span class="badge-role">${m.role}</span>` : ""}
+              ${m.isNew ? `<span class="badge-new">신규회원</span>` : ""}
+            </div>
+          </div>
+          <div class="member-org">${m.org}</div>
+          <div class="member-foot">
+            <span class="member-phone num">${m.phone}</span>
+            <div class="member-actions">
+              <a class="act-btn act-call" href="tel:${tel}">전화</a>
+              <a class="act-btn" href="sms:${tel}">문자</a>
+              <button class="act-btn act-copy" type="button" data-copy="${tel}">복사</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  grid.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-copy]");
+    if (!btn) return;
+    const val = btn.dataset.copy;
+    navigator.clipboard?.writeText(val).then(() => {
+      btn.textContent = "복사됨";
+      btn.classList.add("is-copied");
+      setTimeout(() => {
+        btn.textContent = "복사";
+        btn.classList.remove("is-copied");
+      }, 1400);
+    });
+  });
+
+  searchInput.addEventListener("input", () => {
+    query = searchInput.value;
+    clearBtn.classList.toggle("is-visible", query.length > 0);
+    render();
+  });
+
+  clearBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    query = "";
+    clearBtn.classList.remove("is-visible");
+    searchInput.focus();
+    render();
+  });
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeFilter = btn.dataset.filter;
+      filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
