@@ -360,7 +360,7 @@ img { max-width: 100%; }
 .pillar-desc { margin-top: 6px; font-size: 14.5px; line-height: 1.5; color: var(--ink-sub); }
 
 .ed-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
-.ed-table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 16px; }
+.ed-table { width: 100%; border-collapse: collapse; font-size: 16px; }
 .ed-table th { padding: 14px 16px; text-align: left; background: var(--light); color: var(--primary-dark); font-size: 14.5px; font-weight: 800; }
 .ed-table td { padding: 15px 16px; border-top: 1px solid var(--line); }
 .ed-table .current-row { background: #f4f9ff; font-weight: 800; }
@@ -514,6 +514,54 @@ img { max-width: 100%; }
   .total-bar { padding: 18px 20px; font-size: 16px; }
   .chart-head { flex-direction: column; gap: 2px; }
   .fin-summary, .spon-summary { gap: 10px; }
+  .ed-table-wrap { overflow: visible; border: none; background: transparent; }
+  .ed-table { display: block; width: 100%; }
+  .ed-table thead { display: none; }
+  .ed-table tbody { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ed-table tbody tr {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 13px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+  }
+  .ed-table tbody tr.current-row {
+    background: #f4f9ff;
+    border-color: #bfd7ff;
+  }
+  .ed-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+    border-top: none;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .ed-table td:first-child {
+    display: inline-flex;
+    align-self: flex-start;
+    margin-bottom: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--light);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .ed-table tr.current-row td:first-child {
+    background: var(--primary);
+    color: #fff;
+  }
+  .ed-table td[data-label]::before {
+    content: attr(data-label);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
 }
 @media (max-width: 520px) {
   .pillar-grid { grid-template-columns: 1fr; }
